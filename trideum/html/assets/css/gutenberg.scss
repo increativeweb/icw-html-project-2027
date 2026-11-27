@@ -1,0 +1,113 @@
+// gutenberg control
+@media (max-width: 767px) {
+    body section.wp-block-group.theme-section {
+        padding-right: 15px;
+        padding-left: 15px;
+
+        @media (max-width: 992px) {
+            max-width: 100%;
+        }
+        .section-title {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    }
+    .image-content-section {
+        .media-block{
+        & .wp-block-image, & .multiple-img-splide{
+            margin-bottom: 20px;
+        }}
+    }
+    /* any element with a border radius set inline in the editor */
+    [style*="radius"],
+    /* radius that comes from theme.json or classes */
+    .wp-block-image img,
+    .wp-block-group {
+        // border-radius: 15px !important;
+    }
+}
+.wp-block, .wp-block-image {
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+}
+@media (min-width: 768px) and (max-width: 1024px) {
+  .wp-block-group .is-layout-grid, .wp-block-group .wp-block-columns {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    // gap:20px;
+  }
+    body section.wp-block-group.theme-section {
+        padding-right: 15px;
+        padding-left: 15px;
+
+        @media (max-width: 992px) {
+            max-width: 100%;
+        }
+        .section-title {
+            padding-left: 0 !important;
+            padding-right: 0 !important;
+        }
+    }
+     
+}
+.wp-block-group.alignwide.is-style-align-center {
+    padding-right: 15px;
+    padding-left: 15px;
+}
+.wp-block-buttons{
+    margin-top:30px !important;
+    
+}
+@media (min-width:767px) {
+    .image-content-section {
+    &.is-media-stretch {
+        > .container {
+            &:has(figure.media-block:first-child) {
+                padding-left: 0 !important;
+                width: 100%;
+            }
+            &:has(figure.media-block:last-child) {
+                padding-right: 0 !important;
+            }
+        }
+    }
+    // Slider
+.multiple-img-splide {
+    position: relative;
+    overflow: hidden;
+
+    .splide__track {
+        overflow: hidden;
+    }
+
+    .splide__list {
+        display: flex;
+    }
+
+    .splide__slide {
+        height: auto;
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+    }
+
+}
+
+}
+}
+.wp-block-gallery.has-nested-images {
+    figure.wp-block-image:not(#individual-image) {
+        margin: 0;
+        width: calc(50% - (var(--wp--style--unstable-gallery-gap, 16px) / 2));
+
+        @media (max-width: 767px) {
+            width: 100%;
+        }
+    }
+}

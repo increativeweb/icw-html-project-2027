@@ -1,0 +1,87 @@
+@import "scss/config";
+@import '../css/scss/mixins';
+
+// Sort Info - Heading CSS
+h2,
+h3,
+h4,
+h5 {
+    color: var(--black);
+    margin-top: var(--px-20);
+    margin-bottom: 1rem;
+    font-weight: 700;
+    text-wrap: balance;
+
+    b,
+    strong {
+        font-weight: 700;
+    }
+
+    a {
+        color: var(--text-black);
+    }
+}
+
+h1 {
+    font-size: clamp(2rem, 1.25rem + 2.5vw, 2.625rem); //32px → 42px
+    font-weight: 400;
+    color: var(--gray);
+}
+
+h2 {
+    font-size: clamp(1.5rem, 1.1rem + 1vw, 2.125rem); // 24px → 34px
+}
+
+h3 {
+    font-size: clamp(1.25rem, 1.1rem + 1vw, 1.5rem); // // 22px → 24px
+    font-weight: 600;
+    color: var(--orange);
+    text-transform: uppercase;
+}
+
+h4 {
+    font-size: clamp(1.25rem, 1.1rem + 1vw, 1.5rem); // // 22px → 24px
+    font-weight: 700;
+    color: var(--text-black);
+}
+
+h5 {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.375rem); // // 20px → 22px
+    font-weight: 700;
+    margin-bottom: .5rem;
+}
+
+h6 {
+    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.375rem); // // 20px → 22px
+    font-weight: 500;
+    margin-bottom: .5rem;
+}
+
+ul {
+    margin: 0 0 1.5rem;
+    padding: 0;
+    list-style-type: none;
+
+    li {
+        list-style-type: none;
+        // font-size: clamp(1.125rem, 1.4vw, 1.375rem);
+        font-weight: 500;
+        padding-left: clamp(1.5rem, 1.5vw, 1.625rem);
+        position: relative;
+
+        &:not(:last-child) {
+            margin-bottom: 0.625rem;
+        }
+
+        &::before {
+            content: '';
+            background: var(--darkblue);
+            width: 0.75rem;
+            height: 0.75rem; //8px 12px
+            display: block;
+            position: absolute;
+            top: 0.40rem;
+            left: 0;
+        }
+    }
+}

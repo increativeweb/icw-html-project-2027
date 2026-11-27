@@ -1,0 +1,12 @@
+@import "scss/config";
+@import '../css/scss/mixins';
+@import "scss/common";
+@import "scss/main";
+
+/* Gutenberg editor */
+.icw-anim {
+    opacity: 1 !important;
+    animation: none !important;
+    transform: none !important;
+    transition: none !important;
+}

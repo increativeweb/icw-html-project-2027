@@ -1,11 +1,17 @@
 :root {
-    --black: #000000;
+	--text-black: #000000;
+	--text-white: #ffffff;
+
+	--primary: #ed5e21;
+	--black: #000000;
 	--white: #ffffff;
 	--orange: #ed5e21;
 	--gray: #2b3b4b;
+	--lightgray: #f7f8f9;
 	--blue: #5794b3;
 	--darkblue: #62a8cb;
-	--light-gray: #ebedf0;
+	--lightblue: #c7dff5;
+	--yellowGreen: #a3be5f;
 
 	--success-green: #027a48;
 	--success-green-light: #ecfdf3;
@@ -14,5 +20,8 @@
 
 	--px-100: 6.25rem;
 	--px-50: 3.125rem;
+	--px-40: 2.5rem;
+	--px-30: 1.875rem;
+	--px-25: 1.5625rem;
 	--px-20: 1.25rem;
 }

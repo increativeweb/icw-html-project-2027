@@ -2,13 +2,13 @@
     padding: 3.125rem 0 2.5rem;
     background: var(--gray);
     color: var(--white);
-    border-top: 4.688rem solid #a3be5f;
+    border-top: 3.125rem solid #a3be5f;
     position: relative;
     overflow: hidden;
 
     @media (max-width: 767px) {
         padding: 3.125rem 0 1.875rem;
-        border-top-width: 3.75rem;
+        border-top-width: 2rem;
     }
 
 
@@ -21,14 +21,19 @@
 
         .footer-logo {
             img {
-                height: 3.875rem; // 62px
+                height: 3rem; // 48px
+                // height: 3.875rem; // 62px
 
-                @media (max-width: 1600px) {
-                    height: 3rem; // 48px
-                }
+                // @media (max-width: 1600px) {
+                //     height: 3rem; // 48px
+                // }
 
                 @media (max-width: 1200px) {
                     height: 2.125rem; // 34px
+                }
+
+                @media (max-width: 767px) {
+                    height: 1.875rem; // 30px
                 }
             }
         }
@@ -52,7 +57,7 @@
         .footer-main-menu-block {
             .footer-main-menu {
                 @include flexbox;
-                gap: 7.5rem;
+                gap: 5.5rem;
                 height: 100%;
 
                 @media (max-width: 1600px) {
@@ -61,22 +66,22 @@
 
                 @media (max-width: 767px) {
                     @include flex-wrap(wrap);
-                    gap: 1.875rem 3.125rem;
+                    gap: 1.5rem 1.5rem;
                 }
 
                 &>li {
-                    &::before {
+                    &:not(:first-child)::before {
                         content: '';
-                        width: 0.063rem;
+                        width: 1px;
                         height: 100%;
-                        background: #778087;
+                        background: rgba(119, 128, 135, .9);
                         display: inline-block;
                         position: absolute;
                         top: 0;
-                        right: -4.375rem;
+                        left: -2.25rem;
 
                         @media (max-width: 1600px) {
-                            right: -2.188rem;
+                            left: -2.188rem;
                         }
 
                         @media (max-width: 767px) {
@@ -85,17 +90,17 @@
                     }
 
                     @media (max-width: 1200px) {
-                        &:last-child::before {
+                        &:first-child::before {
                             content: none;
                         }
                     }
 
                     a {
                         color: var(--white);
-                        font-weight: 400;
-                        font-size: clamp(1rem, 1vw, 1.25rem);
+                        font-weight: 500;
+                        font-size: 1rem;
                         display: inline-block;
-                        text-decoration: none;
+                        // text-decoration: none;
                         @include transition(0.1s, ease-in-out);
                         word-break: unset;
 
@@ -120,7 +125,15 @@
                         .sub-menu {
                             li {
                                 &:not(:last-child) {
-                                    margin-bottom: 0.75rem;
+                                    margin-bottom: 0.5rem;
+                                }
+
+                                &.current-menu-item>a,
+                                &.current-menu-parent>a,
+                                // body.single-service &.menu-item-object-service>a,
+                                body.single-post &.menu-item-object-blog>a {
+                                    color: var(--orange);
+                                    text-decoration: underline;
                                 }
                             }
                         }
@@ -140,49 +153,31 @@
                 margin-bottom: 2.813rem;
 
                 @media (max-width: 1200px) {
+                    border-top: 1px solid rgba(119, 128, 135, .9);
+                    padding-top: 1.875rem;
                     max-width: 100%;
                     width: 100%;
                     margin-bottom: 1.875rem;
                 }
 
-                .contact-menu {
-                    li {
-                        &:not(:last-child) {
-                            margin-bottom: 0.75rem;
-                        }
-
-                        a {
-                            color: var(--white);
-                            font-weight: 500;
-                            font-size: clamp(1rem, 1vw, 1.25rem);
-                            display: inline-block;
-                            text-decoration: none;
-
-                            &:hover,
-                            &:focus {
-                                color: var(--orange);
-                            }
-                        }
-                    }
-                }
 
                 .f-title {
-                    font-weight: 600;
-                    font-size: clamp(1.25rem, 1vw, 1.5rem);
+                    font-weight: 500;
+                    font-size: clamp(1.25rem, 1.4vw, 1.5rem);
                     margin-bottom: 1rem;
                 }
 
                 .contact-address-info {
                     display: grid;
                     grid-template-columns: 1fr;
-                    gap: 12px;
+                    gap: 20px;
 
                     ul {
                         li {
                             line-height: 1;
 
                             &:not(:last-child) {
-                                margin-bottom: 12px;
+                                margin-bottom: 10px;
                             }
 
                             a {
@@ -228,14 +223,15 @@
 
                     li {
                         a {
-                            width: 3.75rem;
-                            height: 3.75rem;
+                            width: 2.75rem;
+                            height: 2.75rem;
                             @include inline-flex;
                             @include align-items(center);
                             @include justify-content(center);
-                            border: 0.063rem solid var(--white);
+                            border: 0.063rem solid rgba(119, 128, 135, .9);
                             color: var(--white);
                             @include transition(0.1s, ease-in-out);
+                            border-radius: 3px;
 
                             &:hover,
                             &:focus {
@@ -243,16 +239,18 @@
                                 border-color: var(--orange);
                             }
 
-                            @media (max-width: 1400px) {
-                                width: 2.5rem;
-                                height: 2.5rem;
+                            @media (max-width: 767px) {
+                                width: 2.25rem;
+                                height: 2.25rem;
                             }
 
                             svg {
-                                width: 2.813rem;
+                                width: 1rem;
+                                height: 1rem;
 
-                                @media (max-width: 1400px) {
-                                    width: 1.563rem;
+                                @media (max-width: 767px) {
+                                    width: 0.875rem;
+                                    height: 0.875rem;
                                 }
                             }
                         }
@@ -260,118 +258,7 @@
                 }
             }
 
-            .icw-subscribe-form-block {
-                max-width: 29.688rem;
-                margin-bottom: 0.938rem;
 
-                .title {
-                    font-weight: 600;
-                    color: var(--white);
-                    margin-bottom: 1.125rem;
-                }
-                .fluentform {
-                    .frm-fluent-form {
-                        .ff-column-container {
-                            @include flexbox;
-                            @include align-items(center);
-                            .ff-t-cell {
-                                flex-basis: auto !important;
-                                &:first-child {
-                                    width: 100%;
-                                }
-                            }
-                        }
-                        .ff-el-form-control {
-                            border: 0.063rem solid #9ca3ac;
-                            background: transparent;
-                            width: 100%;
-                            height: 3.75rem;
-                            padding: 0 0.938rem;
-                            color: var(--white);
-                            font-size: clamp(1rem, 1vw, 1.25rem);
-                            &::placeholder {
-                                color: var(--white);
-                            }
-                            @media (max-width: 767px) {
-                                height: 3.125rem;
-                            }
-                        }
-                        .ff-btn-submit {
-                            height: 3.75rem;
-                            background: transparent;
-                            color: var(--white);
-                            padding: 0 1.563rem;
-                            border: 0.063rem solid #9ca3ac;
-                            border-left: 0;
-                            font-size: clamp(1rem, 1vw, 1.25rem);
-                            @include transition(0.1s, ease-in-out);
-
-                            @media (max-width: 767px) {
-                                height: 3.125rem;
-                                padding: 0 0.938rem;
-                            }
-
-                            &:hover,
-                            &:focus {
-                                background-color: var(--orange);
-                                border-color: var(--orange);
-                            }
-                        }
-                    }
-                }
-
-                .mc4wp-form {
-                    ._subscribe-input {
-                        @include flexbox;
-                        @include align-items(center);
-                        width: 100%;
-
-                        &>div:first-child {
-                            width: 100%;
-                        }
-                    }
-
-                    .form-input {
-                        border: 0.063rem solid #9ca3ac;
-                        background: transparent;
-                        width: 100%;
-                        height: 3.75rem;
-                        padding: 0 0.938rem;
-                        color: var(--white);
-                        font-size: clamp(1rem, 1vw, 1.25rem);
-
-                        &::placeholder {
-                            color: var(--white);
-                        }
-
-                        @media (max-width: 767px) {
-                            height: 3.125rem;
-                        }
-                    }
-
-                    ._btn-submit {
-                        height: 3.75rem;
-                        background: transparent;
-                        color: var(--white);
-                        padding: 0 1.563rem;
-                        border: 0.063rem solid #9ca3ac;
-                        border-left: 0;
-                        font-size: clamp(1rem, 1vw, 1.25rem);
-                        @include transition(0.1s, ease-in-out);
-
-                        @media (max-width: 767px) {
-                            height: 3.125rem;
-                            padding: 0 0.938rem;
-                        }
-
-                        &:hover,
-                        &:focus {
-                            background-color: var(--orange);
-                            border-color: var(--orange);
-                        }
-                    }
-                }
-            }
         }
     }
 
@@ -393,6 +280,10 @@
         @media (max-width: 767px) {
             @include flex-direction(column-reverse);
             gap: 0.938rem;
+        }
+
+        .copyright-text {
+            font-size: clamp(0.75rem, 1vw, 0.875rem);
         }
     }
 
@@ -424,7 +315,6 @@
             a {
                 font-size: clamp(0.875rem, 1vw, 1rem);
                 color: var(--white);
-                text-decoration: none;
                 line-height: 1;
                 @include transition(0.1s, ease-in-out);
 
@@ -432,6 +322,12 @@
                 &:focus {
                     color: var(--orange);
                 }
+            }
+
+            &.current-menu-item>a,
+            &.current-menu-parent>a {
+                color: var(--orange);
+                text-decoration: underline;
             }
         }
     }
@@ -460,6 +356,7 @@
             animation: fade-right .5s forwards;
         }
     }
+
 }
 
 @keyframes fade-right {
