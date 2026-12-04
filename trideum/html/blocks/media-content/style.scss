@@ -1,11 +1,6 @@
 @import "../../assets/css/scss/mixins";
 
-.media-content-section {
-    // overflow: hidden;
-    .container {
-        // display: grid;
-        // grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
+.media-content-section {    
     .image-grid-block {
         display: flex;
         align-items: stretch;
@@ -17,7 +12,8 @@
             display: flex;
             flex-direction: column;
             width: 100%;
-            margin-left: 0;
+            margin-left: 0 !important;
+            margin-right: 0 !important;
         }
     }
     .col-img {
@@ -25,6 +21,23 @@
         width: 50vw;
         max-width: 50vw;
         padding: 0;    
+        @media (min-width: 992px) {
+            &.col-lg-4 {
+                flex: 0 0 33.3333%;
+                width: 33.3333%;
+                max-width: 33.3333%;
+            }
+            &.col-lg-5 {
+                flex: 0 0 41.66666667%;
+                width: 41.66666667%;
+                max-width: 41.66666667%;
+            }
+            &.col-lg-6 {
+                flex: 0 0 50%;
+                width: 50%;
+                max-width: 50%;
+            }
+        }
         @media (max-width: 767px) {
             flex: 0 0 100%;
             width: calc(100% + 40px);
@@ -43,7 +56,7 @@
             width: 100%;
             height: 100%;
             max-height: calc(100dvh - 75px);
-            min-height: 600px;
+            // min-height: 600px;
         }
         img {
             width: 100%;
@@ -70,6 +83,14 @@
         }
         .col-content { 
             padding-right: 0 !important;
+        }
+    }
+    &.is-media-right {
+        .image-grid-block {            
+            margin-right: calc((100vw - 100%) / -2);
+        }
+        .col-content { 
+            padding-left: 0 !important;
         }
     }
 }
