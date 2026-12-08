@@ -207,9 +207,9 @@ img {
     padding: 0 25px;
     border: 0;
     @include border-radius(4px);
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 600;
-    line-height: 1;
+    line-height: 1.1;
     z-index: 1;
     text-decoration: none !important;
     white-space: nowrap;
@@ -237,6 +237,14 @@ img {
         color: var(--white);
         &::before { 
             background: var(--darkblack);
+        }
+    }
+    &.btn-dark {
+        background: var(--darkblack);
+        border-color: var(--darkblack);
+        color: var(--white);
+        &::before { 
+            background: var(--primary);
         }
     }
 }
