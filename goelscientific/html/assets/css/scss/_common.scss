@@ -116,8 +116,7 @@ img {
 .container {    
     @media (max-width: 992px) {
         max-width: 100%;
-        padding-right: 20px;
-        padding-left: 20px;
+        --bs-gutter-x: 40px;
     }
 }
 
