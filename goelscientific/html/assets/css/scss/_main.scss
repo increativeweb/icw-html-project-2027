@@ -1,0 +1,271 @@
+.main-content-wrapper {
+    min-height: 100vh;
+}
+
+// Main Section CSS
+.theme-section {
+    padding: 120px 0;
+    clear: both;
+    content-visibility: auto;
+    @media (max-width: 1024px) {
+        padding: 96px 0;
+    }
+    @media (max-width: 767px) {
+        padding: 72px 0;
+    }
+    &.bg-none:not(.bg-custom) {
+        background-image: none !important;
+    }
+
+    &.bg-custom {
+        background-color: var(--gs-bg, #fff) !important;
+    }
+
+    &.is-custom {
+        *:not(a) {
+            color: var(--gs-text, #fff);
+        }
+
+        .section-title {
+            *:not(a) {
+                color: var(--gs-text, #fff);
+            }
+        }
+    }
+    &.is-dark {
+        *:not(a) {
+            color: var(--gs-text, #fff);
+        }
+
+        .section-title {
+            *:not(a) {
+                color: var(--gs-text, #fff);
+            }
+            .highlight-words {
+                color: rgba(#ffffff, 0.3);
+            }
+        }
+    }
+
+    &.section-title-flex {
+        .section-title {
+            @include flexbox;
+            @include align-items(flex-end);
+            @include justify-content(space-between);
+            gap: 30px;
+            @media (max-width: 767px) {
+                gap: 10px;
+                @include flex-wrap(wrap);
+                @include flex-direction(column);
+                @include align-items(flex-start);
+            }
+            .right-block {
+                max-width: 500px;
+                @media (max-width: 992px) {
+                    max-width: 400px;
+                }
+                @media (max-width: 767px) {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+
+    &.section-title-mw-550 {
+        .section-title {
+            max-width: 550px;
+            @media (max-width: 767px) {
+                max-width: 100%;
+            }
+        }
+    }
+
+    &.section-title-mw-600 {
+        .section-title {
+            max-width: 600px;
+            @media (max-width: 767px) {
+                max-width: 100%;
+            }
+        }
+    }
+
+    &.section-title-mw-800 {
+        .section-title {
+            max-width: 800px;
+        }
+    }
+
+    &.section-title-mw-950 {
+        .section-title {
+            max-width: 950px;
+        }
+    }
+
+    @media (min-width: 992px) {
+        &.section-title-mw-80 {
+            .section-title {
+                max-width: 80%;
+            }
+        }
+
+        &.section-title-mw-90 {
+            .section-title {
+                max-width: 90%;
+            }
+        }
+    }
+}
+
+// Section Title CSS
+.section-title {
+    margin-bottom: 50px;
+    @media (max-width: 992px) {
+        margin-bottom: 32px;
+    }
+    &.text-center {
+        margin: 0 auto 50px;
+        text-align: center;
+        @media (max-width: 992px) {
+            margin: 0 auto 30px;
+        }
+        .highlight-words {            
+            text-align: center;
+        }
+        .action {
+            @include justify-content(center);
+        }
+    }
+    &.sticky-title {
+        position: sticky;
+        top: 150px;
+    }
+    .tagline {
+        display: inline-block;
+        margin-bottom: 10px;
+        color: var(--primary);
+        font-weight: 500;
+        font-size: clamp(14px, 2vw, 16px);
+    }
+
+    h1,
+    h2,
+    h3 {
+        margin-bottom: 24px;
+        color: var(--darkblack);
+    }
+
+    .sort-info {
+        font-size: 17px;
+        line-height: 1.55;
+        color: #55544F;
+        max-width: 600px;
+    }
+
+    .action {
+        margin-top: 24px;
+        @include flexbox;
+        @include align-items(center);
+        @include justify-content(flex-start);
+        @include flex-wrap(wrap);
+        gap: 10px 12px;
+        @media (max-width: 992px) {
+            gap: 10px;   
+            margin-top: 20px;          
+        }
+    }
+
+    & *:last-child {
+        margin-bottom: 0px !important;
+    }
+}
+
+// Page Header
+.page-header {
+    padding: 80px 0;
+    overflow: hidden;
+    @media (max-width: 1024px) {
+        padding: 64px 0;
+    }
+    @media (max-width: 767px) {
+        padding: 40px 0;    
+    }
+    &.section-title-flex {
+        .section-title {
+            @include flexbox;
+            @include align-items(flex-end);
+            @include justify-content(space-between);
+            gap: 50px;
+            @media (max-width: 767px) {
+                gap: 24px;
+                @include flex-wrap(wrap);
+                @include flex-direction(column);
+                @include align-items(flex-start);
+            }
+            .left-block {
+                .title {                    
+                    margin-bottom: 0px !important;
+                }
+            }
+            .right-block {
+                max-width: 50%;
+                @media (max-width: 767px) {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+    .section-title {
+        .title {
+            margin-bottom: 32px !important;
+            max-width: 1050px;
+            font-size: clamp(42px, 5vw, 70px);
+            @media (max-width: 767px) {
+                margin-bottom: 24px !important;
+            }
+        }
+        .sort-info {
+            font-size: clamp(19px, 1.6vw, 23px);
+            line-height: 1.4;
+            font-weight: 500;
+            max-width: 625px;
+            color: var(--darkblack);
+        }
+        .action {
+            margin-top: 32px;
+            gap: 20px;
+            @media (max-width: 767px) {
+                margin-top: 24px;
+            }
+        }
+    }
+    .header-img {
+        width: 100vw;
+        max-width: 100vw;
+        margin-left: calc(50% - 50vw);
+        height: clamp(280px, 42vw, 520px);
+        overflow: hidden;
+        position: relative;
+        margin-bottom: 0;
+        .img-frame {
+            height: 100%;
+        }
+        img {
+            display: block;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+        .caption {
+            position: absolute;
+            left: 250px;
+            bottom: 24px;
+            padding: 10px 14px;
+            background: var(--darkblack);
+            color: var(--white);
+            font-size: 14px;
+            font-weight: 500;
+            max-width: calc(100% - 80px);
+        }
+    }
+}

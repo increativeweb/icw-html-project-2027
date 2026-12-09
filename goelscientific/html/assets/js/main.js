@@ -20,3 +20,114 @@ jQuery(document).ready(function ($) {
         });
     }
 });
+
+(function () {
+    var d = document;
+    var w = window;
+    var html = d.documentElement;
+    var reduceMotion = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var EASE = 'cubic-bezier(0.22, 1, 0.36, 1)';
+    function vh() {return w.innerHeight || html.clientHeight;}
+    function maskTarget(el) {
+        if (el.matches('.img-frame')) return el;
+        return el.querySelector('.img-frame') || el;
+    }
+    function revealMask(el) {
+        var target = maskTarget(el);
+        var img = target.querySelector('img');
+        var dir = el.getAttribute('data-mask') || 'up';
+        var duration = parseInt(el.getAttribute('data-mask-duration'), 10) || (el.classList.contains('hero-section') ? 1500 : 1150);
+        var delay = parseInt(el.getAttribute('data-mask-delay'), 10) || 0;
+        var masks = {
+            up: 'inset(100% 0 0 0)',
+            down: 'inset(0 0 100% 0)',
+            left: 'inset(0 100% 0 0)',
+            right: 'inset(0 0 0 100%)'
+        };
+        var from = masks[dir] || masks.up;
+        var revealed = 'inset(0 0 0 0)';
+        var trigger = target === el ? (el.parentElement || el) : el;
+        var finished = false;
+        function animate() {
+            if (finished) return;
+            finished = true;
+            if (reduceMotion) {
+                target.style.clipPath = revealed;
+                el.dispatchEvent(new CustomEvent('se:revealed'));
+                return;
+            }
+            if (!target.animate) {
+                target.style.clipPath = revealed;
+                el.dispatchEvent(new CustomEvent('se:revealed'));
+                return;
+            }
+            target.style.clipPath = revealed;
+            var animation = target.animate(
+                [
+                    { clipPath: from },
+                    { clipPath: revealed }
+                ],
+                {
+                    duration: duration,
+                    delay: delay,
+                    easing: EASE,
+                    fill: 'backwards'
+                }
+            );
+
+            if (img) {
+                img.animate(
+                    [
+                        { scale: '1.16' },
+                        { scale: '1' }
+                    ],
+                    {
+                        duration: duration + 500,
+                        delay: delay,
+                        easing: EASE,
+                        fill: 'both'
+                    }
+                );
+            }
+            animation.onfinish = function () {
+                target.style.clipPath = '';
+                el.dispatchEvent(new CustomEvent('se:revealed'));
+            };
+        }
+        if (reduceMotion) {
+            animate();
+            return;
+        }
+        // Keep the image hidden until it enters the viewport.
+        target.style.clipPath = from;
+        if (!('IntersectionObserver' in w)) {
+            animate();
+            return;
+        }
+        var observer = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                    observer.disconnect();
+                    animate();
+                }
+            });
+        }, {
+            threshold: 0,
+            rootMargin: '0px 0px -5% 0px'
+        });
+
+        observer.observe(trigger);
+
+        // Immediately reveal elements already visible on page load.
+        if (trigger.getBoundingClientRect().top < vh() * 0.85 &&
+            trigger.getBoundingClientRect().bottom > 0) {
+            observer.disconnect();
+            animate();
+        }
+    }
+
+    d.querySelectorAll('[data-mask]').forEach(function (el) {
+        revealMask(el);
+    });
+
+})();
