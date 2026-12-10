@@ -122,6 +122,10 @@
     @media (max-width: 992px) {
         margin-bottom: 32px;
     }
+    &.with-border {
+        border-top: 1px solid var(--darkblack);
+        padding-top: 32px;
+    }
     &.text-center {
         margin: 0 auto 50px;
         text-align: center;
@@ -152,6 +156,7 @@
     h3 {
         margin-bottom: 24px;
         color: var(--darkblack);
+        max-width: 700px;
     }
 
     .sort-info {
