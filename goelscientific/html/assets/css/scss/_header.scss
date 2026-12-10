@@ -430,6 +430,9 @@
         .navbar {
             .navbar-brand {
                 margin-right: 15px;
+                img {
+                    max-height: 70px;
+                }
             }
         }
     }
