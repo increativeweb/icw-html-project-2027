@@ -125,11 +125,14 @@
     &.with-border {
         border-top: 1px solid var(--darkblack);
         padding-top: 32px;
+        @media (max-width: 1024px) {
+            padding-top: 24px;
+        }
     }
     &.text-center {
         margin: 0 auto 50px;
         text-align: center;
-        @media (max-width: 992px) {
+        @media (max-width: 1024px) {
             margin: 0 auto 30px;
         }
         .highlight-words {            
