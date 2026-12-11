@@ -185,6 +185,12 @@ img {
 .bg-blue {
     background-color: rgba(#00AEEF, 0.05) !important;
 }
+.bg-primary {
+    background-color: var(--primary) !important;
+    *:not(.tagline, .btn) {
+        color: var(--white) !important;
+    }
+}
 .bg-transprent {
     background-color: transparent !important;
     background-image: none !important;
@@ -246,6 +252,17 @@ img {
         color: var(--white);
         &::before { 
             background: var(--primary);
+        }
+    }
+    &.btn-white {
+        background: var(--white);
+        border-color: var(--white);
+        color: var(--darkblack);
+        &::before { 
+            background: var(--darkblack);
+        }
+        &:hover, &:focus, &:active {
+            color: var(--white);
         }
     }
     &.btn-link {

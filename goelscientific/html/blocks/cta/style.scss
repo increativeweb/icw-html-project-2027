@@ -1,0 +1,23 @@
+@import '../../assets/css/scss/mixins';
+
+.cta-section {
+    padding: 80px 0;
+    .cta-content-block {
+        @include flexbox;
+        @include align-items(center);
+        @include justify-content(space-between);
+        gap: 24px;
+        @media (max-width: 767px) {
+            @include flex-direction(column);
+            text-align: center;
+        }
+        .cta-info {
+            .cta-title {
+                margin-bottom: 10px;
+            }
+            .cta-info {
+                max-width: 600px;
+            }
+        }
+    }
+}
