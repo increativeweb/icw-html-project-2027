@@ -259,7 +259,7 @@ img {
         border-color: var(--white);
         color: var(--darkblack);
         &::before { 
-            background: var(--darkblack);
+            background: var(--primary);
         }
         &:hover, &:focus, &:active {
             color: var(--white);
