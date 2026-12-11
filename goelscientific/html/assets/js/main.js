@@ -126,3 +126,33 @@ jQuery(document).ready(function ($) {
         revealMask(el);
     });
 })();
+
+(function () {
+    var elements = document.querySelectorAll('.f-img-anim');
+    if (!elements.length) return;
+    var ticking = false;
+    var w = window;
+    function updateScale() {
+        var vh = w.innerHeight;
+        elements.forEach(function (el) {
+            var rect = el.getBoundingClientRect();
+            var start = vh * 0.85;
+            var end = vh * 0.25;
+            var progress = (start - rect.top) / (start - end);
+            progress = Math.max(0, Math.min(1, progress));
+            var scale = 0.85 + (progress * 0.15);
+            var translateY = 25 * (1 - progress);
+            el.style.transform = 'translate3d(0, ' + translateY + 'px, 0) scale(' + scale + ')';
+        });
+        ticking = false;
+    }
+    function requestUpdate() {
+        if (!ticking) {
+            w.requestAnimationFrame(updateScale);
+            ticking = true;
+        }
+    }
+    w.addEventListener('scroll', requestUpdate, { passive: true });
+    w.addEventListener('resize', requestUpdate);
+    updateScale();
+})();

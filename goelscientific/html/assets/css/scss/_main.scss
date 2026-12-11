@@ -80,9 +80,9 @@
         }
     }
 
-    &.section-title-mw-600 {
+    &.section-title-mw-700 {
         .section-title {
-            max-width: 600px;
+            max-width: 700px;
             @media (max-width: 767px) {
                 max-width: 100%;
             }
@@ -154,19 +154,23 @@
         font-size: clamp(14px, 2vw, 16px);
     }
 
-    h1,
-    h2,
-    h3 {
+    .title {
         margin-bottom: 24px;
         color: var(--darkblack);
-        max-width: 700px;
+        .font-sm {
+            display: block;
+            margin-top: .34em;
+            font-weight: 600;
+            line-height: 1.08;
+            letter-spacing: -.034em;
+            font-size: clamp(30px, 5vw, 40px);
+        }
     }
 
     .sort-info {
         font-size: 17px;
         line-height: 1.55;
         color: #55544F;
-        max-width: 600px;
     }
 
     .action {
