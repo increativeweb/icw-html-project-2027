@@ -1,0 +1,50 @@
+@import '../../assets/css/scss/mixins';
+
+.info-list-section {
+    .info-lists-block {
+        margin-top: 24px;
+        .info-list-card {
+            height: 100%;
+            @include flexbox;
+            @include flex-direction(column);
+            padding: 14px 0px;
+            border-top: 1px solid rgba(#000516, 0.1);
+            &:last-child {
+                border-bottom: 1px solid rgba(#000516, 0.1);
+            }
+            .title {
+                font-size: 20px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                margin-bottom: 10px;
+                &:is(a) {
+                    color: var(--darkblack);
+                    &:hover, &:focus {
+                        color: var(--primary);
+                    }
+                }
+            }
+            .info {
+                font-size: 17px;
+                line-height: 1.5;
+                color: #55544F;
+            }
+        }
+        &.only-title-list {
+            .title {
+                font-size: 17px;
+                line-height: 1.5;
+                color: var(--darkblack);
+                font-weight: 400;
+            }
+        }
+        &.grid-col-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0 32px;
+            .info-list-card:nth-last-child(-n + 2) {
+                border-bottom: 1px solid rgba(#000516, 0.1);
+            }
+        }
+    }
+}

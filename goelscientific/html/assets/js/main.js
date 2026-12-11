@@ -74,7 +74,6 @@ jQuery(document).ready(function ($) {
                     fill: 'backwards'
                 }
             );
-
             if (img) {
                 img.animate(
                     [
@@ -113,21 +112,17 @@ jQuery(document).ready(function ($) {
             });
         }, {
             threshold: 0,
-            rootMargin: '0px 0px -5% 0px'
+            rootMargin: '0px 0px -40% 0px'
         });
-
         observer.observe(trigger);
-
         // Immediately reveal elements already visible on page load.
-        if (trigger.getBoundingClientRect().top < vh() * 0.85 &&
+        if (trigger.getBoundingClientRect().top < vh() * 0.4 &&
             trigger.getBoundingClientRect().bottom > 0) {
             observer.disconnect();
             animate();
         }
     }
-
     d.querySelectorAll('[data-mask]').forEach(function (el) {
         revealMask(el);
     });
-
 })();

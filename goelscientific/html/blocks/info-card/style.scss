@@ -7,17 +7,33 @@
         @include flex-direction(column);
         padding: 24px 0px;
         border-top: 1px solid rgba(#000516, 0.1);
+        position: relative;
         .card-body {
             .card-title {
                 font-size: 20px;
                 font-weight: 600;
                 letter-spacing: -0.01em;
                 margin-bottom: 10px;
+                & > a {
+                    color: var(--darkblack);
+                    text-decoration: none;
+                }
             }
             .card-info {
                 font-size: 15px;
                 line-height: 1.5;
                 color: #55544F;
+            }
+        }
+        &:has(a) {
+            &:hover, &:focus {
+                .card-body {
+                    .card-title {
+                        a {
+                            color: var(--primary);
+                        }
+                    }
+                }
             }
         }
     }
