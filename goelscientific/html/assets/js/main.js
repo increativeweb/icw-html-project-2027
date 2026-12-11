@@ -127,32 +127,88 @@ jQuery(document).ready(function ($) {
     });
 })();
 
+// (function () {
+//     var elements = document.querySelectorAll('.f-img-anim');
+//     if (!elements.length) return;
+//     var ticking = false;
+//     var w = window;
+//     function updateScale() {
+//         var vh = w.innerHeight;
+//         elements.forEach(function (el) {
+//             var rect = el.getBoundingClientRect();
+//             var start = vh * 0.85;
+//             var end = vh * 0.25;
+//             var progress = (start - rect.top) / (start - end);
+//             progress = Math.max(0, Math.min(1, progress));
+//             var scale = 0.85 + (progress * 0.1);
+//             var translateY = 25 * (1 - progress);
+//             var rotateX = 16 * (1 - progress).toFixed(2);
+//             console.log(rotateX);
+//             el.style.transform = 'perspective(2000px) translate3d(0, ' + translateY + 'px, 0) scale(' + scale + ') rotateX('+ rotateX + 'deg)';
+//         });
+//         ticking = false;
+//     }
+//     function requestUpdate() {
+//         if (!ticking) {
+//             w.requestAnimationFrame(updateScale);
+//             ticking = true;
+//         }
+//     }
+//     w.addEventListener('scroll', requestUpdate, { passive: true });
+//     w.addEventListener('resize', requestUpdate);
+//     updateScale();
+// })();
+
 (function () {
-    var elements = document.querySelectorAll('.f-img-anim');
-    if (!elements.length) return;
-    var ticking = false;
     var w = window;
-    function updateScale() {
+    var elements = document.querySelectorAll('.f-img-anim');
+
+    if (!elements.length) return;
+
+    var ticking = false;
+    var reduceMotion = w.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    if (reduceMotion) return;
+
+    var items = Array.prototype.map.call(elements, function (el) {
+        return {
+            el: el,
+            current: 0,
+            target: 0
+        };
+    });
+
+    function updateTargets() {
         var vh = w.innerHeight;
-        elements.forEach(function (el) {
-            var rect = el.getBoundingClientRect();
-            var start = vh * 0.85;
-            var end = vh * 0.25;
+
+        items.forEach(function (item) {
+            var rect = item.el.getBoundingClientRect();
+            var start = vh * 1;
+            var end = vh * 0.50;
             var progress = (start - rect.top) / (start - end);
             progress = Math.max(0, Math.min(1, progress));
-            var scale = 0.85 + (progress * 0.15);
-            var translateY = 25 * (1 - progress);
-            el.style.transform = 'translate3d(0, ' + translateY + 'px, 0) scale(' + scale + ')';
+            item.target = progress;
         });
-        ticking = false;
-    }
-    function requestUpdate() {
         if (!ticking) {
-            w.requestAnimationFrame(updateScale);
             ticking = true;
+            w.requestAnimationFrame(animate);
         }
     }
-    w.addEventListener('scroll', requestUpdate, { passive: true });
-    w.addEventListener('resize', requestUpdate);
-    updateScale();
+    function animate() {
+        var moving = false;
+        items.forEach(function (item) {
+            item.current += (item.target - item.current) * 0.12;
+            if (Math.abs(item.target - item.current) > 0.001) {moving = true;} else {item.current = item.target;}
+            var progress = item.current;
+            var scale = 0.90 + (progress * 0.10);
+            var translateY = 28 * (1 - progress);
+            var rotateX = 8 * (1 - progress);
+            item.el.style.transform = 'perspective(1400px) ' + 'translate3d(0, ' + translateY + 'px, 0) ' + 'scale(' + scale + ') ' + 'rotateX(' + rotateX + 'deg)';
+        });
+        if (moving) {w.requestAnimationFrame(animate);} 
+        else {ticking = false;}
+    }
+    w.addEventListener('scroll', updateTargets, { passive: true });
+    w.addEventListener('resize', updateTargets);
+    updateTargets();
 })();

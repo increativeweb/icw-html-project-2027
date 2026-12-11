@@ -400,10 +400,12 @@ h5,
         text-align: center;
     }
     &.f-img-anim {
-        transform: translate3d(0, 25px, 0) scale(0.85);
-        transform-origin: center top;
+        transform: translate3d(0, 25px, 0) scale(0.9) rotateX(8deg);
+        transform-origin: 50% 100%;
         will-change: transform;
         @include border-radius(10px);
+        container-type: inline-size;
+         backface-visibility: hidden;
     }
 }
 
