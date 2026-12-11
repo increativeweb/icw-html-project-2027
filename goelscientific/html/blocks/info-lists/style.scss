@@ -38,12 +38,36 @@
                 font-weight: 400;
             }
         }
+        &.d-card-flex {
+            .info-list-card {
+                @include align-items(flex-start);
+                @include flex-direction(row);
+                .title {
+                    width: 40%;
+                    padding-top: 5px;
+                    font-size: 14px;
+                    font-weight: 500;
+                    margin-bottom: 0;
+                    color: rgba(#ffffff, 0.7) !important;
+                }
+                .info {
+                    font-size: 16px;
+                }
+            }
+        }
         &.grid-col-2 {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
             gap: 0 32px;
             .info-list-card:nth-last-child(-n + 2) {
                 border-bottom: 1px solid rgba(#000516, 0.1);
+            }
+        }
+    }
+    &.bg-dark {
+        .info-lists-block {
+            .info-list-card { 
+                border-color: rgba(#ffffff, 0.15);
             }
         }
     }
