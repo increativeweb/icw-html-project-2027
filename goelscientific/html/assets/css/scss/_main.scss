@@ -11,7 +11,7 @@
         padding: 96px 0;
     }
     @media (max-width: 767px) {
-        padding: 72px 0;
+        padding: 60px 0;
     }
     &.bg-none:not(.bg-custom) {
         background-image: none !important;
@@ -112,6 +112,12 @@
             .section-title {
                 max-width: 90%;
             }
+        }
+    }
+    &.is-image-sticky {
+        .media-block {
+            position: sticky;
+            top: 180px;
         }
     }
 }

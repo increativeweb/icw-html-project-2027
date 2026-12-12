@@ -6,7 +6,7 @@
         @include flexbox;
         @include align-items(center);
         @include justify-content(space-between);
-        gap: 24px;
+        gap: 30px;
         @media (max-width: 767px) {
             @include flex-direction(column);
             text-align: center;

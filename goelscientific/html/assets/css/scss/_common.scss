@@ -421,9 +421,12 @@ h5,
         transform: translate3d(0, 25px, 0) scale(0.9) rotateX(8deg);
         transform-origin: 50% 100%;
         will-change: transform;
-        @include border-radius(10px);
+        @include border-radius(0px);
         container-type: inline-size;
-         backface-visibility: hidden;
+        backface-visibility: hidden;
+        @media (max-width: 767px) {
+            min-height: 250px;
+        }
     }
     .img-frame {
         width: 100%;
@@ -435,4 +438,7 @@ h5,
 // Ratio
 .ratio-3x4 {
     --bs-ratio: 3 / 4;
+    @media (max-width: 767px) {
+        --bs-ratio: 4 / 3;
+    }
 }
