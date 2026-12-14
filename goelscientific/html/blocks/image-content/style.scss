@@ -1,5 +1,15 @@
 @import '../../assets/css/scss/mixins';
 
 .image-content-section {
-    
+    .image-content-block {
+        &.is-full-img {
+            .row {
+                @media (min-width: 992px) {
+                    &.md\:flex-row-reverse {
+                        flex-direction: column-reverse;
+                    }
+                }
+            }
+        }
+    }
 }

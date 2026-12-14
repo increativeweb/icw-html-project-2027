@@ -21,6 +21,74 @@ jQuery(document).ready(function ($) {
     }
 });
 
+// Multiple Img Splide Slider 
+if ($('.multiple-img-splide').length) {
+    $('.multiple-img-splide').each(function () {
+        const $slider = $(this);
+        const slideLength = $slider.find('.splide__slide').length;
+        const multiImgSplide = new Splide(this, {
+            type: 'fade',
+            rewind: true,
+            arrows: false,
+            pagination: slideLength > 1,
+            drag: slideLength > 1,
+            autoplay: slideLength > 1,
+            interval: 5000,
+            speed: 1000,
+            pauseOnHover: true,
+            pauseOnFocus: false,
+            updateOnMove: true,
+            perPage: 1,
+            perMove: 1,
+            classes: {
+                pagination: 'splide__pagination is-light',
+            },
+        });
+        multiImgSplide.on('mounted resize', function () {
+            if (slideLength <= 1) {
+                multiImgSplide.options = {
+                    ...multiImgSplide.options,
+                    drag: false,
+                    arrows: false,
+                    pagination: false,
+                    autoplay: false,
+                };
+                $slider.addClass('slider-disabled');
+            } else {
+                multiImgSplide.options = {
+                    ...multiImgSplide.options,
+                    drag: true,
+                    pagination: true,
+                    autoplay: true,
+                };
+                $slider.removeClass('slider-disabled');
+            }
+            multiImgSplide.refresh();
+        });
+        multiImgSplide.mount();
+    });
+}
+
+// Autoplay video
+if ($('.media-block.is-video').length > 0) {
+    $('.media-block.is-video:not(:has(.glightbox))').each(function () {
+        const $block = $(this);
+        const video = $block.find('video').get(0);
+        const $icon = $block.find('.play-icon');
+        if (!video) return;
+        const playVideo = () => {
+            video.play().then(() => { $block.addClass('video-playing'); $icon.addClass('d-none'); }).catch(() => {});
+        };
+        const pauseVideo = () => { video.pause(); $block.removeClass('video-playing'); $icon.removeClass('d-none'); };
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => { entry.isIntersecting ? playVideo() : pauseVideo(); });
+        }, {
+            threshold: 0.9
+        });
+        observer.observe(video);
+    });
+}
+
 (function () {
     var d = document;
     var w = window;
@@ -127,37 +195,6 @@ jQuery(document).ready(function ($) {
     });
 })();
 
-// (function () {
-//     var elements = document.querySelectorAll('.f-img-anim');
-//     if (!elements.length) return;
-//     var ticking = false;
-//     var w = window;
-//     function updateScale() {
-//         var vh = w.innerHeight;
-//         elements.forEach(function (el) {
-//             var rect = el.getBoundingClientRect();
-//             var start = vh * 0.85;
-//             var end = vh * 0.25;
-//             var progress = (start - rect.top) / (start - end);
-//             progress = Math.max(0, Math.min(1, progress));
-//             var scale = 0.85 + (progress * 0.1);
-//             var translateY = 25 * (1 - progress);
-//             var rotateX = 16 * (1 - progress).toFixed(2);
-//             console.log(rotateX);
-//             el.style.transform = 'perspective(2000px) translate3d(0, ' + translateY + 'px, 0) scale(' + scale + ') rotateX('+ rotateX + 'deg)';
-//         });
-//         ticking = false;
-//     }
-//     function requestUpdate() {
-//         if (!ticking) {
-//             w.requestAnimationFrame(updateScale);
-//             ticking = true;
-//         }
-//     }
-//     w.addEventListener('scroll', requestUpdate, { passive: true });
-//     w.addEventListener('resize', requestUpdate);
-//     updateScale();
-// })();
 
 (function () {
     var w = window;

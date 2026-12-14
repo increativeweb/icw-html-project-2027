@@ -317,27 +317,27 @@ h1,
 
 h2,
 .h2 {
-    font-size: clamp(32px, 3.6vw, 52px);
+    font-size: clamp(32px, 3.6vw, 46px);
     line-height: 1;
     letter-spacing: -.035em;
     &.font-lg {
         font-size: clamp(34px, 4.4vw, 64px);
     }
     &.font-sm {
-        font-size: clamp(30px, 5vw, 40px);
+        font-size: clamp(30px, 5vw, 38px);
     }
 }
 
 h3,
 .h3 {
-    font-size: clamp(24px, 4.4vw, 26px);
+    font-size: clamp(20px, 4.4vw, 26px);
     line-height: 1.1;
     letter-spacing: -.02em;
 }
 
 h4,
 .h4 {
-    font-size: 22px;
+    font-size: clamp(18px, 4.4vw, 24px);
     line-height: 1.1;
     letter-spacing: -.02em;
 }
@@ -349,6 +349,7 @@ h5,
     letter-spacing: -.02em;
 }
 
+// Media Block
 .media-block {
     max-width: 100%;
     // height: 100%;
@@ -388,6 +389,7 @@ h5,
                 z-index: 2;
             }
             &.d-none {
+                display: none;
                 &::after {
                     content: none;
                 }
@@ -440,5 +442,75 @@ h5,
     --bs-ratio: 3 / 4;
     @media (max-width: 767px) {
         --bs-ratio: 4 / 3;
+    }
+}
+
+// Splide Arrows & Pagination
+.splide__arrows {
+    .splide__arrow {
+        background: transparent url('data:image/svg+xml,<svg width="16" height="14" viewBox="0 0 16 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M15.0713 6.99959H0.929153M6.23245 12.3029L0.929153 6.99959L6.23245 1.69629" stroke="black" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>') no-repeat center center;
+        width: 16px;
+        height: 16px;
+        border: 1px solid transparent;
+        opacity: 1;
+        @include transition(0.2s, ease-in-out);
+        top: auto;
+        left: 0;
+        bottom: -30px;
+        z-index: 1;
+        opacity: 1;
+        overflow: hidden;
+        @include transform(translate(0, 0));
+        &:hover,
+        &:focus {
+            opacity: 1;
+            @include transform(translate(-5px, 0));
+        }
+        &--next {            
+            @include transform(scaleX(-1));
+            left: 46px;
+            right: auto;
+            &:hover,
+            &:focus {     
+                @include transform(scaleX(-1) translate(-5px, 0));
+            }
+        }
+        svg {
+            display: none;
+        }
+        &:disabled {
+            opacity: .3;
+            pointer-events: none;
+        }
+    }
+}
+.splide__pagination {
+    bottom: 30px;
+    li {
+        .splide__pagination__page {
+            width: 10px;
+            height: 10px;
+            @include transform (unset);
+            opacity: 1;
+            background: rgba(#000516, 0.4);
+            border: 1px solid transparent;
+            @include border-radius(8px);
+            margin: 0 3px;
+            @include transition(0.2s, ease-in-out);
+            &.is-active {
+                background: var(--darkblack);
+                width: 20px;
+            }
+        }
+    }
+    &.is-light {
+        li {
+            .splide__pagination__page { 
+                background: rgba(#00AEEF, 0.4);
+                &.is-active {
+                    background: var(--primary);
+                }
+            }
+        }
     }
 }
