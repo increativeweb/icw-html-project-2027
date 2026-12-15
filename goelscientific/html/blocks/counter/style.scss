@@ -1,6 +1,11 @@
 @import '../../assets/css/scss/mixins';
 
 .counter-section {
+    .section-title {
+        .title, .sort-info {
+            max-width: 750px;
+        }
+    }
     .counter-block {
         margin-top: 20px;
         .counter-card {
@@ -20,6 +25,12 @@
                 font-size: 14px;
                 line-height: 1.4;
                 color: #55544f;
+                strong {
+                    font-size: clamp(18px, 3.6vw, 20px);
+                    display: block;
+                    color: var(--darkblack);
+                    margin-bottom: 10px !important;
+                }
             }
         }
     }
