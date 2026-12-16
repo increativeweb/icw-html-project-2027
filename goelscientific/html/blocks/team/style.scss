@@ -1,0 +1,43 @@
+@import '../../assets/css/scss/mixins';
+
+.team-section {  
+    .row {
+        --bs-gutter-y: 40px;
+    }
+    .team-card {
+        height: 100%;
+        @include flexbox;
+        @include flex-direction(column);
+        position: relative;
+        .card-img {
+            margin-bottom: 18px;
+            background: var(--gray);
+            box-shadow: inset 0 0 0 1px #d6d2c8;
+            @include border-radius(0);
+            overflow: hidden;            
+            img {
+                width: 100%;
+                height: 100%;
+                transition: all 1s cubic-bezier(.16, 1, .3, 1);
+            }
+        }
+        .card-body {
+            text-align: center;
+            .card-title {
+                font-size: 18px;
+                font-weight: 600;
+                letter-spacing: -0.01em;
+                margin-bottom: 5px;
+                & > a {
+                    color: var(--darkblack);
+                    text-decoration: none;
+                }
+            }
+            .designation {
+                font-size: 14px;
+                line-height: 1.5;
+                color: #55544F;
+            }
+        }
+    }
+}
