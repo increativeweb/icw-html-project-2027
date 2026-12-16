@@ -1,6 +1,10 @@
 @import '../../assets/css/scss/mixins';
 
 .info-list-section {
+    --border-color: rgba(0, 5, 22, 0.1);
+    &.bg-dark {
+        --border-color: rgba(255, 255, 255, 0.15);
+    }
     .info-lists-block {
         margin-top: 24px;
         .info-list-card {
@@ -8,9 +12,9 @@
             @include flexbox;
             @include flex-direction(column);
             padding: 16px 0px;
-            border-top: 1px solid rgba(#000516, 0.1);
+            border-top: 1px solid var(--border-color);
             &:last-child {
-                border-bottom: 1px solid rgba(#000516, 0.1);
+                border-bottom: 1px solid var(--border-color);
             }
             .title {
                 font-size: 20px;
@@ -110,13 +114,6 @@
                 @include transform(rotate(180deg));                
                 margin-top: 0;
                 margin-bottom: -2px;
-            }
-        }
-    }
-    &.bg-dark {
-        .info-lists-block {
-            .info-list-card { 
-                border-color: rgba(#ffffff, 0.15);
             }
         }
     }
