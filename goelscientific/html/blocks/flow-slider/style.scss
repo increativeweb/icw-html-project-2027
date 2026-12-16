@@ -1,113 +1,82 @@
-
-/* =====================================
-   FLOW SLIDER SECTION
-===================================== */
-
+@import '../../assets/css/scss/mixins';
 .flow-slider-section {
     position: relative;
-    overflow: visible;
-    padding-bottom: 0;
-    height: 100vh;
-}
-
-.flow-slider-section .section-title {
-    position: relative;
-    margin-bottom: 40px;
-}
-
-/* Sticky slider */
-
-.flow-slider-block {
-    position: sticky;
-    top: 150px;
-    height: calc(100vh - 150px);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    padding: 24px 0 28px;
-    box-sizing: border-box;
-}
-
-.flow-slider-viewport {
-    width: 100%;
-    overflow: hidden;
-}
-
-.flow-slider-track {
-    display: flex;
-    align-items: stretch;
-    gap: 24px;
-    width: max-content;
-    will-change: transform;
-    transform: translate3d(0, 0, 0);
-}
-
-/* Individual cards */
-
-.flow-card {
-    flex: 0 0 calc((100vw - 48px) / 2.5);
-    width: calc((100vw - 48px) / 2.5);
-    max-width: 360px;
-    min-width: 0;
-    height: auto;
-}
-
-.flow-card .card-img {
-    width: 100%;
-    overflow: hidden;
-}
-
-.flow-card .card-img img {
-    display: block;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.flow-card .card-body {
-    padding-top: 20px;
-}
-
-/* Prevent unwanted horizontal movement */
-
-.flow-slider-section,
-.flow-slider-block,
-.flow-slider-viewport {
-    max-width: 100%;
-}
-
-/* =====================================
-   MOBILE
-===================================== */
-
-@media (max-width: 767px) {
-
+    overflow: clip;
+    padding: 50px 0;
+    .flow-slider-sticky {
+        position: sticky;
+        top: 140px;
+        height: auto;
+        min-height: calc(100vh - 140px);
+        display: flex;
+        align-items: center;
+    }
     .flow-slider-block {
-        position: relative;
-        top: auto;
-        overflow: visible;
+        width: 100%;
+        overflow: hidden;
     }
 
     .flow-slider-viewport {
-        overflow-x: auto;
-        overflow-y: hidden;
-        -webkit-overflow-scrolling: touch;
-        scrollbar-width: none;
-    }
-
-    .flow-slider-viewport::-webkit-scrollbar {
-        display: none;
-    }
+        overflow: hidden;
+    }    
 
     .flow-slider-track {
-        transform: none !important;
-        gap: 16px;
+        display: flex;
+        width: max-content;
+        gap: 30px;
+        will-change: transform;
     }
 
     .flow-card {
-        flex: 0 0 85%;
-        width: 85%;
-        max-width: none;
+        flex: 0 0 650px;
+        width: 650px;
+        height: 100%;
+        @include flexbox;
+        @include flex-direction(column);
+        gap: 24px;
+        .card-img {
+            height: 100%;
+            max-height: 300px;
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .card-body {
+            .card-title {
+                font-size: 19px;
+                font-weight: 600;
+                line-height: 1.25;
+                letter-spacing: -.01em;
+            }
+            .card-info {
+                margin-top: 6px;
+                font-size: 15px;
+                line-height: 1.5;
+                color: #55544F;
+                a {
+                    text-decoration: none;
+                    line-height: 1.5;
+                    color: var(--primary);
+                    background: linear-gradient(var(--primary), var(--primary)) 0px 100% / 0px 1px no-repeat;
+                    transition: background-size .1s cubic-bezier(.16, 1, .3, 1);
+                    &:hover, &:focus {
+                        background-size: 100% 1px;
+                    }
+                }
+            }
+        }
+    }
+
+    @media (max-width: 767px) {
+        .flow-slider-sticky {
+            top: 80px;
+            height: calc(100vh - 80px);
+        }
+
+        .flow-card {
+            flex: 0 0 85vw;
+            width: 85vw;
+        }
     }
 }
