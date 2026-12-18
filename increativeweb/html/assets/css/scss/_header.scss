@@ -1,0 +1,174 @@
+.main-header {
+    position: sticky;
+    top: 0;
+    background: var(--gray);
+    border-bottom: 1px solid var(--lightgray);
+    .header-note {
+        background: #07245F radial-gradient(20.35% 2400% at 50% 50%, rgba(84, 70, 255, 0.36) 0%, #07245F 100%);
+        @include flexbox;
+        @include align-items(center);
+        @include justify-content(center);
+        padding: 10px 20px;
+        .note-text {
+            font-weight: 500;
+            font-size: 14px;
+            color: var(--white);
+            margin-inline-end: 12px;
+        }
+        a {
+            font-size: 14px;
+            &::before {
+                content:"";
+                inline-size: 1px;
+                background-color: rgba(#F7F5F0, 0.16);
+                block-size: 14px;
+                margin-inline-end: 6px;
+            }
+        }
+    }
+    .navbar {
+        background: transparent;
+        padding: 12px 0;
+        .navbar-brand {
+            padding: 0;
+            img {
+                max-height: 36px;
+            }
+        }
+        .drawer {
+            .drawer-header {
+
+            }
+            .drawer-body {
+                @include justify-content(center);
+                .mainMenu {
+                    gap: 36px;
+                    li {
+                        & > a, & > button {
+                            font-weight: 400;
+                            font-size: 16px;
+                            color: #5A6270;
+                            @include inline-flex;
+                            @include align-items(center);
+                            gap: 5px;
+                            text-decoration: none;
+                            padding: 0;
+                            line-height: 1;
+                            & > span {
+                                -webkit-text-fill-color: transparent;
+                                -webkit-background-clip: text;
+                                background-clip: text;
+                                background-image: linear-gradient(100deg, var(--primary), var(--darkblue)), linear-gradient(currentColor, currentColor);
+                                background-repeat: no-repeat;
+                                background-size: 0% 100%, 100% 100%;
+                                @include transitionValue(background-size, 0.3s, cubic-bezier(.16, 1, .3, 1))
+                            }
+                            &:hover, &:focus {
+                                color: var(--darkblue);
+                                & > span {
+                                    background-size: 100% 100%, 100% 100%;
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navbar-right {
+            .nav-right-menu {
+                @include flexbox;
+                @include align-items(center);
+                gap: 24px;
+                li {
+                    a:not(.btn) {
+                        font-weight: 400;
+                        font-size: 16px;
+                        color: #5A6270;
+                        @include inline-flex;
+                        @include align-items(center);
+                        gap: 5px;
+                        text-decoration: none;
+                        padding: 0;
+                        line-height: 1;
+                        & > span {
+                            -webkit-text-fill-color: transparent;
+                            -webkit-background-clip: text;
+                            background-clip: text;
+                            background-image: linear-gradient(100deg, var(--primary), var(--darkblue)), linear-gradient(currentColor, currentColor);
+                            background-repeat: no-repeat;
+                            background-size: 0% 100%, 100% 100%;
+                            @include transitionValue(background-size, 0.3s, cubic-bezier(.16, 1, .3, 1))
+                        }
+                        &:hover, &:focus {
+                            color: var(--darkblue);
+                            & > span {
+                                background-size: 100% 100%, 100% 100%;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        .navbar-toggler {
+            @include flexbox;
+            @include align-items(center);
+            @include justify-content(center);
+            @include flex-direction(column);
+            @include border-radius(50px);
+            gap: 5px;
+            cursor: pointer;
+            padding: 0px;
+            z-index: 10;
+            width: 48px;
+            height: 48px;
+            border: 1px solid var(--lightgray);
+            line-height: 1;
+            background: rgba(#000516, 0.03);
+            span {
+                width: 20px;
+                height: 2px;
+                background-color: var(--darkblack);
+                @include border-radius(2px);
+                display: block;
+                @include transition(0.1s, ease-in-out);
+            }
+            &:hover,
+            &:active,
+            &:focus {
+                opacity: 0.7;
+            }
+        }
+        @media (min-width: 1024px) {
+            .drawer {
+                .drawer-body {
+                    .mainMenu {
+                        li {
+                            &.menu-item-has-children {
+                                & > a, & > button {
+                                    &::after {
+                                        content: '';
+                                        width: 10px;
+                                        height: 5px;
+                                        display: inline-block;
+                                        background: url('data:image/svg+xml,<svg width="10" height="5" viewBox="0 0 10 5" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.625 0.625L4.625 4.125L8.625 0.625" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(7 36 95)"/></svg>') no-repeat center center;
+                                        background-size: 10px;
+                                        @include transition(0.3s, cubic-bezier(.16, 1, .3, 1));
+                                        filter: brightness(0) opacity(0.5);
+                                    }
+                                }
+                                &:hover, &:focus {
+                                    & > a, & > button {
+                                        &::after {
+                                            @include transform(rotate(180deg));
+                                            filter: unset;
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

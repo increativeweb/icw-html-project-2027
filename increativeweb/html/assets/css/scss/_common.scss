@@ -119,3 +119,165 @@ img {
         --bs-gutter-x: 40px;
     }
 }
+
+// Grid Gutter CSS
+.g-15 {
+    --bs-gutter-x: 32px;
+}
+.g-30 {
+    --bs-gutter-x: 60px; 
+    --bs-gutter-y: 30px;
+    @media (max-width: 1024px) {
+        --bs-gutter-x: 30px;
+    }
+}
+.g-40 {
+    --bs-gutter-y: 30px;
+    --bs-gutter-x: 30px;
+    @media (min-width: 1024px) {
+        --bs-gutter-x: 50px;
+    }
+    @media (min-width: 1400px) {
+        --bs-gutter-x: 80px; 
+    }
+}
+.g-60 {
+    --bs-gutter-y: 30px;
+    --bs-gutter-x: 30px;
+    @media (min-width: 1024px) {
+        --bs-gutter-x: 70px; 
+    }
+
+    @media (min-width: 1400px) {
+        --bs-gutter-x: 120px; 
+    }
+}
+
+// Text Color CSS
+.text-white {
+    color: var(--white) !important;
+}
+.text-black {
+    color: var(--black) !important;
+}
+.text-primary {
+    color: var(--primary) !important;
+}
+.text-blue {
+    color: var(--darkblue) !important;
+}
+
+// Background Color CSS
+.bg-white {
+    background-color: var(--white) !important;
+}
+.bg-black {
+    background-color: var(--black) !important;
+    *:not(.tagline, .btn) {
+        color: var(--white) !important;
+    }
+}
+.bg-dark {
+    background-color: var(--darkblue) !important;
+    *:not(.tagline, .btn) {
+        color: var(--white) !important;
+    }
+}
+.bg-transprent {
+    background-color: transparent !important;
+    background-image: none !important;
+}
+.bg-custom {
+    background: var(--bg-img, none);
+    background-repeat: no-repeat;
+    background-position: top center;
+    background-size: cover;
+}
+
+// Button CSS
+.btn {
+    position: relative;
+    overflow: hidden;
+    @include inline-flex;
+    @include align-items(center);
+    @include justify-content(center);
+    gap: 10px;
+    min-height: 48px;
+    padding: 10px 22px;
+    border: 1px solid transparent;
+    @include border-radius(50px);
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1;
+    z-index: 1;
+    text-decoration: none !important;
+    white-space: nowrap;
+    transition: all 0.15s cubic-bezier(.2, 0, 0, 1);
+    &.with-arrow {
+        padding: 10px 12px 10px 22px;
+        .icon-arrow {
+            @include inline-flex;
+            @include align-items(center);
+            @include justify-content(center);
+            flex: none;
+            line-height: 1;
+            @include transitionValue(transform, 0.3s, cubic-bezier(.16, 1, .3, 1));
+            width: 26px;
+            height: 26px;
+            border-radius: 40px;
+        }        
+        &:hover, &:focus {
+            .icon-arrow {
+                transform: rotate(45deg);
+            }
+        }
+    }
+    &.btn-primary {
+        background: var(--darkblue);
+        color: var(--white);
+        border: 0;
+        &::before {
+            content: "";
+            z-index: -1;
+            border-radius: inherit;
+            background: linear-gradient(273.92deg, #07245F 0.7%, #5446FF 99.3%);
+            position: absolute;
+            inset: 0;
+        }
+        .icon-arrow {
+            background: var(--primary);
+        }
+        &:hover, &:focus {
+            &::before {
+                opacity: 0;
+            }
+        }
+    }
+    &.btn-outline-gray {
+        border-color: var(--lightgray);
+        background: transparent;
+        font-weight: 400;
+        font-size: 16px;
+        color: var(--darkblue);
+        &:hover, &:focus {
+            background: var(--darkgray);
+            border-color: var(--darkblue);
+        }
+    }
+    &.btn-link {
+        color: var(--primary);
+        gap: 6px;
+        padding: 0;
+        min-height: auto;
+        overflow: unset;
+        &.link-white {
+            color: var(--white);
+            .icon-arrow {
+                background: transparent;
+                color: #9B92FF;
+                width: auto;
+                height: auto;
+            }
+        }
+    }
+}
