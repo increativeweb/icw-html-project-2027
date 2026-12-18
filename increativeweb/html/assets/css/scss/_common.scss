@@ -219,7 +219,10 @@ img {
         font-size: 14px;
     }
     &.with-arrow {
-        padding: 7px 7px 7px 15px;
+        padding: 10px 12px 10px 24px;
+        @media (max-width: 767px) {
+            padding: 7px 7px 7px 15px;
+        }
         .icon-arrow {
             @include inline-flex;
             @include align-items(center);
