@@ -9,6 +9,10 @@
         @include align-items(center);
         @include justify-content(center);
         padding: 10px 20px;
+        @media (max-width: 575px) {
+            @include flex-wrap(wrap);
+            text-align: center;
+        }
         .note-text {
             font-weight: 500;
             font-size: 14px;
@@ -23,12 +27,18 @@
                 background-color: rgba(#F7F5F0, 0.16);
                 block-size: 14px;
                 margin-inline-end: 6px;
+                @media (max-width: 575px) {
+                    content: none;
+                }
             }
         }
     }
     .navbar {
         background: transparent;
         padding: 12px 0;
+        & > .container {
+            position: relative;
+        }
         .navbar-brand {
             padding: 0;
             img {
@@ -43,7 +53,7 @@
                 @include justify-content(center);
                 .mainMenu {
                     gap: 36px;
-                    li {
+                    & > li {
                         & > a, & > button {
                             font-weight: 400;
                             font-size: 16px;
@@ -70,11 +80,31 @@
                                 }
                             }
                         }
+                        &.menu-item-has-children {
+                            position: relative;
+                            .sub-menu {
+                                display: block;
+                                padding: 6px;
+                                background: var(--white);
+                                a {
+                                    font-size: 14px;
+                                    font-weight: 500;
+                                    color: var(--darkblue);
+                                    text-decoration: none;
+                                    padding: 10px 16px;
+                                    @include border-radius(6px);
+                                    &:hover, &:focus {
+                                        background: var(--gray);
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
             }
         }
         .navbar-right {
+            margin-left: auto;
             .nav-right-menu {
                 @include flexbox;
                 @include align-items(center);
@@ -124,10 +154,11 @@
             border: 1px solid var(--lightgray);
             line-height: 1;
             background: rgba(#000516, 0.03);
+            margin-left: 24px;
             span {
                 width: 20px;
                 height: 2px;
-                background-color: var(--darkblack);
+                background-color: var(--darkblue);
                 @include border-radius(2px);
                 display: block;
                 @include transition(0.1s, ease-in-out);
@@ -156,17 +187,172 @@
                                         filter: brightness(0) opacity(0.5);
                                     }
                                 }
+                                .sub-menu {
+                                    min-width: 220px;                                    
+                                    @include transform(translateY(5px));
+                                    @include transition(0.1s, ease-in-out);
+                                    opacity: 0;
+                                    visibility: hidden;
+                                    @include border-radius(0);
+                                    border-color: rgba(#E2DFD5, 0.4);
+                                    inset-block-start: calc((70px + 100%) / 2 + 1px);
+                                    inset-inline-start: 0px;
+                                    box-shadow: 0 2px 6px 0 rgba(7, 36, 95, 0.07), 0 20px 48px -16px rgba(7, 36, 95, 0.1);
+                                }
                                 &:hover, &:focus {
+                                    &::after {
+                                        content: '';
+                                        width: 100%;
+                                        height: 30px;
+                                        position: absolute;
+                                        top: 16px;
+                                        left: 0;
+                                        background: transparent;
+                                    }
                                     & > a, & > button {
                                         &::after {
                                             @include transform(rotate(180deg));
                                             filter: unset;
                                         }
                                     }
+                                    .sub-menu {
+                                        opacity: 1;
+                                        visibility: visible;
+                                        @include transform(translateY(0));
+                                    }
+                                }
+                                &.megamenu {
+                                    position: unset;
+                                    &::after {
+                                        top: 30px;
+                                    }
+                                    .sub-menu {
+                                        width: calc(100% - 24px);
+                                        margin: 0 12px;
+                                        padding: 0;
+                                        .sub-menu-inner {
+                                            @include flexbox;
+                                            .icon-menu-block {
+                                                width: 56px;
+                                                height: 100%;
+                                                background: #07245F;
+                                                padding: 12px;
+                                                ul {                                                    
+                                                    @include flexbox;
+                                                    @include flex-direction(column);
+                                                    gap: 10px;
+                                                    li {
+                                                        a {
+                                                            @include flexbox;
+                                                            @include align-items(center);
+                                                            @include justify-content(center);
+                                                            color: var(--white);
+                                                            padding: 0;
+                                                            width: 32px;
+                                                            height: 32px;
+                                                            flex: none;
+                                                            svg {
+                                                                width: 14px;
+                                                                height: 14px;
+                                                            }
+                                                            &:hover, &:focus {
+                                                                background: rgba(#ffffff, 0.2);
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                            .main-menu-block {
+                                                @include flexbox;
+                                                flex: 1;
+                                                .menu-list {
+                                                    padding: 30px;
+                                                    &:not(:last-child) {
+                                                        border-right: 1px solid rgba(#E2DFD5, 0.4);
+                                                    }
+                                                    .menu-title {
+                                                        font-weight: 600;
+                                                        font-size: 16px;
+                                                        color: var(--primary);
+                                                        display: block;
+                                                        padding: 0;
+                                                        margin-bottom: 15px;
+                                                        &:hover, &:focus {
+                                                            background: transparent;
+                                                        }
+                                                    }   
+                                                    ul {
+                                                        margin-left: -15px;
+                                                        li {
+                                                            a {
+                                                                @include flexbox;
+                                                                @include flex-direction(column);
+                                                                @include align-items(flex-start);
+                                                                gap: 4px;
+                                                                position: relative;
+                                                                width: 100%;
+                                                                padding: 15px;
+                                                                &::before {
+                                                                    content: '';
+                                                                    background: url('data:image/svg+xml,<svg width="12" height="12" viewBox="0 0 12 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M2.99951 9L8.99951 3M4.49951 3H8.99951V7.5" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84 70 255)"/></svg>');
+                                                                    width: 12px;
+                                                                    height: 12px;
+                                                                    background-size: contain;
+                                                                    flex: none;
+                                                                    position: absolute;
+                                                                    top: 15px;
+                                                                    right: 15px;
+                                                                }
+                                                                span {
+                                                                    font-weight: 400;
+                                                                    font-size: 10px;
+                                                                    text-transform: uppercase;
+                                                                    color: #7B818D;
+                                                                    display: block;
+                                                                }
+                                                                .title {
+                                                                    font-weight: 500;
+                                                                    font-size: 14px;
+                                                                    color: var(--darkblue);
+                                                                }
+                                                                .info {
+                                                                    font-weight: 400;
+                                                                    font-size: 12px;
+                                                                    color: #5A6270;
+                                                                }
+                                                                &:hover, &:focus {
+                                                                    &::before {
+                                                                        @include transform(45deg);
+                                                                    }
+                                                                }
+                                                            }
+                                                        }
+                                                    }
+                                                }
+                                            }
+                                        }
+                                    }
                                 }
                             }
                         }
                     }
+                }
+            }
+        }
+        
+        @media (max-width: 767px) {
+            .navbar-right {
+                .nav-right-menu {
+                    gap: 20px;
+                }
+            }
+            .navbar-toggler {
+                width: 40px;
+                height: 40px;
+                gap: 4px;
+                margin-left: 20px;
+                span {
+                    width: 18px;
                 }
             }
         }

@@ -213,8 +213,13 @@ img {
     text-decoration: none !important;
     white-space: nowrap;
     transition: all 0.15s cubic-bezier(.2, 0, 0, 1);
+    @media (max-width: 767px) {
+        min-height: 40px;
+        padding: 7px 20px;
+        font-size: 14px;
+    }
     &.with-arrow {
-        padding: 10px 12px 10px 22px;
+        padding: 7px 7px 7px 15px;
         .icon-arrow {
             @include inline-flex;
             @include align-items(center);
