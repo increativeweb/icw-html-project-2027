@@ -1,0 +1,52 @@
+@import '../../assets/css/scss/mixins';
+.hero-section {
+    padding: 60px 0;
+    .hero-splide {
+        padding-bottom: 10px;
+        .splide__pagination {
+            right: auto;
+            bottom: -50px;
+        }
+    }
+    .hero-title {
+        max-width: 500px;
+        .title {
+            color: var(--darkblue);
+            margin-bottom: 25px
+        }
+        .sort-info {
+            font-size: 18px;
+            color: var(--bodyfont);
+        }
+        .action {
+            @include flexbox;
+            @include align-items(center);
+            gap: 16px;
+            margin-top: 40px;
+        }
+    }
+    .hero-img {
+        text-align: right;
+        position: relative;
+        max-width: fit-content;
+        margin-left: auto;
+        .splide-hero-img {
+            position: absolute;
+            bottom: -18px;
+            left: -25px;
+            width: 200px;
+            height: 200px;
+            .slide-img {
+                position: absolute;
+                inset: 0;
+                opacity: 0;
+                visibility: hidden;
+                transition: opacity 0.8s ease, visibility 0.8s ease;
+                &.is-active {
+                    opacity: 1;
+                    visibility: visible;
+                }
+            }
+        }
+    }
+}
