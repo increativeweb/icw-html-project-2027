@@ -69,17 +69,13 @@
                             flex: none;
                             svg {
                                 width: 14px;
-                                height: 14px;
                             }
                             &:hover, &:focus {
-                                background: rgba(#ffffff, 0.2) !important;
+                                background: rgba(#ffffff, 0.1) !important;
                             }
                         }
                     }
                 }
-            }
-            .drawer-header {
-
             }
             .drawer-body {
                 @include justify-content(center);
@@ -118,6 +114,7 @@
                                 display: block;
                                 padding: 6px;
                                 background: var(--white);
+                                margin-top: 5px;
                                 a:not(.btn) {
                                     font-size: 14px;
                                     font-weight: 500;
@@ -126,7 +123,7 @@
                                     padding: 10px 16px;
                                     @include border-radius(6px);
                                     &:hover, &:focus {
-                                        background: var(--gray);
+                                        background: rgba(#07245F, 0.05);
                                     }
                                 }
                             }
@@ -136,6 +133,7 @@
                                         .main-menu-block {
                                             .menu-list {
                                                 padding: 10px;
+                                                margin-bottom: 5px;
                                                 .menu-title {
                                                     font-weight: 600;
                                                     font-size: 16px;
@@ -230,6 +228,14 @@
                                 }
                             }
                         }
+                        &.current-menu-item {
+                            & > a, button {
+                                color: var(--darkblue);
+                                & > span {
+                                    background-size: 100% 100%, 100% 100%;
+                                }
+                            }
+                        }
                     }
                 }
             }
@@ -302,6 +308,9 @@
         }
         @media (min-width: 1024px) {
             .drawer {
+                & > .icon-menu-block {
+                    display: none !important;
+                }
                 .drawer-body {
                     .mainMenu {
                         li {
@@ -393,6 +402,48 @@
         }
         @media (max-width: 1024px) {
             .drawer {
+                padding-left: 42px;
+                @include border-radius(4px);                
+                border-color: transparent;
+                width: 330px;
+                & > .icon-menu-block {
+                    position: absolute;
+                    top: 0;
+                    left: -1px;
+                    height: 100%;
+                    width: 42px;
+                    max-width: 42px;
+                    padding: 5px;
+                    ul {
+                        height: 100%;
+                        li {
+                            &:first-child {
+                                margin-bottom: auto;
+                            }
+
+                            a {                                    
+                                svg {
+                                    width: 12px;
+                                }
+                            }
+                        }
+                    }
+                }
+                .drawer-header {
+                    .drawer-title {
+                        img {
+                            max-height: 20px;
+                        }
+                    }
+                    .btn-close {
+                        opacity: 1;
+                        mask-image: url('data:image/svg+xml,<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8.75001 0.75L0.75 8.75M0.750017 0.75L8.75001 8.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="black"/></svg>') !important;
+                        margin-block: 0;
+                        min-width: 14px;
+                        min-height: 16px;
+                        mask-size: 13px;
+                    }
+                }
                 .drawer-body {
                     @include justify-content(flex-start);
                     .mainMenu {
@@ -431,7 +482,7 @@
                                     position: relative;
                                     padding: 0;
                                     a:not(.btn) {
-                                        padding: 10px 12px;
+                                        padding: 6px 8px;
                                         margin-bottom: 3px;
                                     }
                                 }
@@ -444,11 +495,22 @@
                                             display: none;
                                         }
                                         .sub-menu-inner .main-menu-block .menu-list  {
+                                            padding: 5px;
                                             .menu-title {
                                                 margin-bottom: 5px;
                                             }
                                             ul {
-                                                margin-left: -12px;
+                                                margin-left: -8px;
+                                                gap: 4px;
+                                                li {
+                                                    a { 
+                                                        padding: 6px 8px;
+                                                        margin: 0;
+                                                        .info {
+                                                            display: none;
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }
