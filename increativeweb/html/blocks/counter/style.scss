@@ -1,0 +1,36 @@
+@import '../../assets/css/scss/mixins';
+
+.counter-section {
+    .media-block {
+        max-width: 440px;
+        @media (max-width: 767px) {
+            margin: 0 auto;
+        }
+    }
+    .counter-block {
+        margin-top: 20px;
+        & > .col:nth-last-child(-n+2) .counter-card {
+            border-bottom: 0;
+        }
+        .counter-card {
+            padding: 20px 0;
+            border-bottom: 1px solid #E2DFD5;
+            @include flexbox;
+            @include flex-direction(column);
+            gap: 10px;
+            height: 100%;
+            .count-number {
+                font-size: clamp(26px, 3.6vw, 42px);
+                font-weight: 700;
+                color: var(--primary);
+                margin-bottom: 0;
+            }
+            .card-title {
+                font-size: 14px;
+                @media (max-width: 575px) {
+                    font-size: 12px;
+                }
+            }
+        }
+    }
+}

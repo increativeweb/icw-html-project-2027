@@ -10,9 +10,15 @@
     }
     .hero-title {
         max-width: 500px;
+        @media (max-width: 767px) {
+            max-width: 100%;
+        }
         .title {
             color: var(--darkblue);
-            margin-bottom: 25px
+            margin-bottom: 25px;
+            @media (max-width: 767px) {
+                margin-bottom: 15px;
+            }
         }
         .sort-info {
             font-size: 18px;
@@ -21,8 +27,11 @@
         .action {
             @include flexbox;
             @include align-items(center);
-            gap: 16px;
+            gap: 25px;
             margin-top: 40px;
+            @media (max-width: 767px) {
+                margin-top: 25px;
+            }
         }
     }
     .hero-img {
@@ -30,12 +39,20 @@
         position: relative;
         max-width: fit-content;
         margin-left: auto;
+        @media (max-width: 767px) {
+            text-align: center;
+            margin: 0 auto 20px;
+        }
         .splide-hero-img {
             position: absolute;
             bottom: -18px;
             left: -25px;
-            width: 200px;
-            height: 200px;
+            width: 44%;
+            aspect-ratio: 1 / 1;
+            @media (max-width: 767px) {
+                width: 40%;
+                left: 0px;
+            }
             .slide-img {
                 position: absolute;
                 inset: 0;

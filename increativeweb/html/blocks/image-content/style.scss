@@ -1,0 +1,41 @@
+@import '../../assets/css/scss/mixins';
+
+.image-content-section {
+    .image-content-block {
+        position: relative;
+        .media-block {
+            max-width: 440px;
+        }
+        .bg-img-graphics {
+            inline-size: 99.3%;
+            max-inline-size: none;
+            margin: 0;
+            position: absolute;
+            inset-block-start: calc(50% + 7.5px);
+            inset-inline-start: 12.19%;
+            translate: 0 -50%;
+        }
+        &.is-full-img {
+            .row {
+                @media (min-width: 992px) {
+                    &.md\:flex-row-reverse {
+                        flex-direction: column-reverse;
+                    }
+                }
+            }
+        }
+        &.is-left-img {
+            @media (max-width: 767px) {
+                margin: 0 auto;
+            }
+        }
+        &.is-right-img {
+            .media-block {
+                margin-left: auto;
+                @media (max-width: 767px) {
+                    margin: 0 auto;
+                }
+            }
+        }
+    }
+}

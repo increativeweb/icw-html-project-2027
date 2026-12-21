@@ -1,0 +1,175 @@
+.main-content-wrapper {
+    min-height: 100vh;
+    overflow: visible !important;
+}
+
+// Main Section CSS
+.theme-section {
+    padding: 120px 0;
+    clear: both;
+    content-visibility: auto;
+    @media (max-width: 1024px) {
+        padding: 80px 0;
+    }
+    @media (max-width: 767px) {
+        padding: 60px 0;
+    }
+    &.bg-none:not(.bg-custom) {
+        background-image: none !important;
+    }
+    &.is-custom {
+        *:not(a) {
+            color: var(--gs-text, #fff);
+        }
+
+        .section-title {
+            *:not(a) {
+                color: var(--gs-text, #fff);
+            }
+        }
+    }
+    &.is-dark {
+        *:not(a) {
+            color: var(--gs-text, #fff);
+        }
+
+        .section-title {
+            *:not(a) {
+                color: var(--gs-text, #fff);
+            }
+            .highlight-words {
+                color: rgba(#ffffff, 0.3);
+            }
+        }
+    }
+    &.section-title-flex {
+        .section-title {
+            @include flexbox;
+            @include align-items(flex-end);
+            @include justify-content(space-between);
+            gap: 30px;
+            @media (max-width: 767px) {
+                gap: 10px;
+                @include flex-wrap(wrap);
+                @include flex-direction(column);
+                @include align-items(flex-start);
+            }
+            .right-block {
+                max-width: 500px;
+                @media (max-width: 992px) {
+                    max-width: 400px;
+                }
+                @media (max-width: 767px) {
+                    max-width: 100%;
+                }
+            }
+        }
+    }
+    &.section-title-mw-550 {
+        .section-title {
+            max-width: 550px;
+            @media (max-width: 767px) {
+                max-width: 100%;
+            }
+        }
+    }
+    &.section-title-mw-700 {
+        .section-title {
+            max-width: 700px;
+            @media (max-width: 767px) {
+                max-width: 100%;
+            }
+        }
+    }
+    &.section-title-mw-800 {
+        .section-title {
+            max-width: 800px;
+        }
+    }
+
+    &.section-title-mw-950 {
+        .section-title {
+            max-width: 950px;
+        }
+    }
+
+    @media (min-width: 992px) {
+        &.section-title-mw-80 {
+            .section-title {
+                max-width: 80%;
+            }
+        }
+
+        &.section-title-mw-90 {
+            .section-title {
+                max-width: 90%;
+            }
+        }
+    }
+    &.is-image-sticky {
+        .media-block {
+            position: sticky;
+            top: 180px;
+        }
+    }
+}
+
+// Section Title CSS
+.section-title {
+    margin-bottom: 40px;
+    @media (max-width: 992px) {
+        margin-bottom: 24px;
+    }
+    &.text-center {
+        margin: 0 auto 40px;
+        text-align: center;
+        @media (max-width: 1024px) {
+            margin: 0 auto 24px;
+        }
+        .action {
+            @include justify-content(center);
+        }
+    }
+    &.sticky-title {
+        position: sticky;
+        top: 120px;
+    }
+    .tagline {
+        display: inline-block;
+        margin-bottom: 15px;
+        font-family: var(--font-geist-mono);
+        color: var(--primary);
+        font-size: clamp(14px, 2vw, 16px);
+    }
+
+    .title {
+        margin-bottom: 20px;
+        color: var(--darkblue);
+    }
+
+    .sort-info {
+        font-size: 16px;
+        color: var(--bodyfont);
+        h3 {
+            color: var(--black);
+            margin-bottom: 15px;
+        }
+    }
+
+    .action {
+        margin-top: 40px;
+        @include flexbox;
+        @include align-items(center);
+        @include justify-content(flex-start);
+        @include flex-wrap(wrap);
+        gap: 10px 12px;
+        @media (max-width: 992px) {
+            gap: 10px;   
+            margin-top: 20px;          
+        }
+    }
+
+    & *:last-child {
+        margin-bottom: 0px !important;
+    }
+}
