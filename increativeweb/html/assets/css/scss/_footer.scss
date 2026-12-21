@@ -166,4 +166,24 @@
             }
         }
     }
+    @media (max-width: 1280px) {
+        .footer-menu-block {
+            .footer-main-menu {
+                & > li {
+                    .sub-menu {
+                        @include flex-wrap(wrap);
+                        gap: 5px;
+                    }
+                }
+            }
+        }
+    }
+    @media (max-width: 1024px) {
+        a {
+            font-size: 14px
+        }
+        .footer-logo-block {
+            @include flex-direction(column);
+        }
+    }
 }
