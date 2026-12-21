@@ -167,6 +167,9 @@
         }
     }
     @media (max-width: 1280px) {
+        a {
+            font-size: 14px
+        }
         .footer-menu-block {
             .footer-main-menu {
                 & > li {
@@ -179,11 +182,6 @@
         }
     }
     @media (max-width: 1024px) {
-        a {
-            font-size: 14px
-        }
-        .footer-logo-block {
-            @include flex-direction(column);
-        }
+        
     }
 }
