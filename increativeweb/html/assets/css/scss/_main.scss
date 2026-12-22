@@ -145,6 +145,9 @@
     .title {
         margin-bottom: 20px;
         color: var(--darkblue);
+        @media (max-width: 992px) {
+            margin-bottom: 12px;
+        }
     }
 
     .sort-info {
