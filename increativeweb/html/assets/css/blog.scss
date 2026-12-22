@@ -1,7 +1,7 @@
 @import "scss/mixins";
 
 .related-post-section {
-    @media (max-width: 1024px) {
+    @media (max-width: 1280px) {
         .row {
             @include flex-wrap(nowrap);
             overflow: hidden;

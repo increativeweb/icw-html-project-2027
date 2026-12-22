@@ -144,6 +144,16 @@ img {
         --bs-gutter-x: 80px; 
     }
 }
+.g-50 {
+    --bs-gutter-y: 40px;
+    --bs-gutter-x: 30px;
+    @media (min-width: 1024px) {
+        --bs-gutter-x: 60px;
+    }
+    @media (min-width: 1400px) {
+        --bs-gutter-x: 100px; 
+    }
+}
 .g-60 {
     --bs-gutter-y: 40px;
     --bs-gutter-x: 30px;
