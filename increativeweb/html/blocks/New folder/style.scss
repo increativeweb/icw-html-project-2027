@@ -1,0 +1,115 @@
+@import '../../assets/css/scss/mixins';
+.sticky-scroll-section {
+    .services-list-block {
+        position: relative;
+        .progress-line {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            width: 1px;
+            background: #E2DFD5;
+            pointer-events: none;
+            .progress-fill {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 2px;
+                height: 0;
+                background: var(--primary);
+                transform-origin: top;
+                will-change: height;
+                z-index: 2;
+                &::after {
+                    content: '';
+                    display: block;
+                    width: 14px;
+                    height: 24px;
+                    @include border-radius(40px);
+                    background: var(--primary);
+                    box-shadow: 0px 0px 0px 3px rgba(84, 70, 255, 0.25);
+                    position: absolute;
+                    bottom: -24px;
+                    left: -6px;
+                }
+            }
+        }
+        & > .service-card:nth-child(2) {
+            padding-top: 0 !important;
+        }
+        &:has(.service-card:last-child.is-active) {
+            .progress-line {
+                .progress-fill { 
+                    &::after {
+                        bottom: 0;
+                    }
+                }
+            }
+        }
+        .service-card {
+            position: relative;
+            display: grid;
+            grid-template-columns: auto 160px;
+            column-gap: 45px;
+            align-items: start;
+            padding: 40px 0;
+            padding-left: 65px;
+            border-bottom: 1px solid #E2DFD5;
+            @media (max-width: 992px) {
+                padding: 30px 0;    
+                padding-left: 40px; 
+                column-gap: 30px;           
+            }
+            @media (max-width: 575px) { 
+                grid-template-columns: 1fr;
+                row-gap: 30px;       
+            }
+            &:last-child {
+                border-bottom: 0;
+                padding-bottom: 0;
+            }
+            .card-info {
+                display: grid;
+                grid-template-columns: 210px 1fr;
+                column-gap: 45px;
+                align-items: start;
+                @media (max-width: 992px) { 
+                    column-gap: 30px;               
+                }
+                @media (max-width: 767px) { 
+                    grid-template-columns: 1fr; 
+                    grid-template-rows: auto; 
+                }
+                @media (max-width: 575px) { 
+                    grid-column: 1;
+                    grid-row: 2;
+                }
+                .card-title {
+                    grid-column: 1;
+                    grid-row: 1;
+                }
+                .card-action {
+                    grid-column: 1;
+                    grid-row: 2;
+                    @media (max-width: 767px) { 
+                        grid-row: 3;   
+                        margin-top: 20px;           
+                    }
+                }
+                .card-content {
+                    grid-column: 2;
+                    grid-row: 1 / 3;
+                    @media (max-width: 767px) { 
+                        grid-column: 1;
+                        grid-row: 2;              
+                    }
+                }
+                .card-title {
+                    color: var(--darkblue);
+                    margin-bottom: 10px;
+                }
+            }
+        }
+
+    }
+}

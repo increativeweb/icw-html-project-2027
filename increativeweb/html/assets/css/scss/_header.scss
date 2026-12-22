@@ -373,6 +373,7 @@
                                         max-height: calc(100dvh - 130px);
                                         overflow: hidden;
                                         overflow-y: auto;
+                                        border: none;
                                         .sub-menu-inner {
                                             @include flexbox;
                                             @media (max-width: 1280px) {

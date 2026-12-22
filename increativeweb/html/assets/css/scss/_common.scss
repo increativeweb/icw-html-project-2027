@@ -129,13 +129,13 @@ img {
 }
 .g-30 {
     --bs-gutter-x: 60px; 
-    --bs-gutter-y: 30px;
+    --bs-gutter-y: 40px;
     @media (max-width: 1024px) {
         --bs-gutter-x: 30px;
     }
 }
 .g-40 {
-    --bs-gutter-y: 30px;
+    --bs-gutter-y: 40px;
     --bs-gutter-x: 30px;
     @media (min-width: 1024px) {
         --bs-gutter-x: 50px;
@@ -145,7 +145,7 @@ img {
     }
 }
 .g-60 {
-    --bs-gutter-y: 30px;
+    --bs-gutter-y: 40px;
     --bs-gutter-x: 30px;
     @media (min-width: 1024px) {
         --bs-gutter-x: 70px; 
@@ -298,7 +298,8 @@ img {
         background-size: 100% 1px;
         color: var(--primary);
         min-height: 25px;
-        gap: 0;     
+        gap: 0; 
+        font-family: var(--font-geist-mono);    
         &::after {
             content: '';
             position: relative;
