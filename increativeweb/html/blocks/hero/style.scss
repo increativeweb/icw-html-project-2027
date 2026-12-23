@@ -3,6 +3,10 @@
     padding: 60px 0;
     .hero-splide {
         padding-bottom: 10px;
+        .splide__slide {
+            padding-left: 4px;
+            padding-bottom: 5px;
+        }
         .splide__pagination {
             right: auto;
             bottom: -50px;
@@ -58,12 +62,41 @@
                 inset: 0;
                 opacity: 0;
                 visibility: hidden;
-                transition: opacity 0.8s ease, visibility 0.8s ease;
+                transform: translateY(-35px);
+                transition: opacity 0.5s ease, visibility 0.5s ease, transform 0.5s ease;
+
                 &.is-active {
                     opacity: 1;
                     visibility: visible;
+                    animation: bounceDown 2s both;
                 }
             }
         }
+    }
+}
+@keyframes bounceDown {
+    0% {
+        opacity: 0;
+        transform: translateY(-45px);
+    }
+
+    2% {
+        opacity: 1;
+    }
+    55% {
+        opacity: 1;
+        transform: translateY(10px);
+    }
+
+    75% {
+        transform: translateY(-6px);
+    }
+
+    90% {
+        transform: translateY(3px);
+    }
+
+    100% {
+        transform: translateY(0);
     }
 }

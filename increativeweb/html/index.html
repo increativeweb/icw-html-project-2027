@@ -31,8 +31,8 @@
     <body>
         <header class="main-header">
             <div class="header-note">
-                <div class="note-text">A leading creative agency from India - providing one stop solution.</div><span></span>
-                <a href="#" class="btn btn-link link-white with-arrow">Learn More<span class="icon-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.66602 8.33329L8.33268 1.66663M3.33268 1.66663H8.33268V6.66663" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></a>
+                <div class="note-text">A leading creative agency from India - providing one stop solution.</div>
+                <a href="/contact-us" class="btn btn-link-arrow link-white">Learn More<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a>
             </div>
             <nav class="navbar lg:navbar-expand">
                 <div class="container">
@@ -73,7 +73,7 @@
                                                 <div class="menu-list">
                                                     <a href="#" class="menu-title">UI/UX Design Services</a>
                                                     <ul>
-                                                        <li>
+                                                        <li class="">
                                                             <a href="#">
                                                                 <span>Interfaces</span>
                                                                 <div class="title">Creative Web Design</div>
@@ -170,10 +170,10 @@
                                 </li>
                                 <li class="nav-item menu-item-has-children">
                                     <a href="about-us.html" class="nav-link"><span>Resources</span></a>
-                                    <div class="menu sub-menu">
-                                        <a class="menu-item" href="#">Career</a>
-                                        <a class="menu-item" href="#">Blog</a>
-                                    </div>
+                                    <ul class="menu sub-menu">
+                                        <li><a class="menu-item" href="#">Career</a></li>
+                                        <li><a class="menu-item" href="#">Blog</a></li>
+                                    </ul>
                                 </li>
                                 <li class="nav-item"><a class="nav-link" href="#"><span>Company</span></a></li>
                                 <li class="nav-item d-block lg:d-none"><a class="nav-link" href="#"><span>Contact Us</span></a></li>
@@ -280,7 +280,8 @@
             </section>
             <script src="blocks/logo/script.js"></script>
             <link rel="stylesheet" href="blocks/sticky-scroll/style.css" media="all" />
-            <section class="theme-section sticky-scroll-section">
+            <section class="theme-section sticky-scroll-section with-tl-circle-vector">
+                <span class="tl-circle-vector"></span>
                 <div class="container">
                     <div class="row g-40">
                         <div class="xl:col-4">
@@ -361,7 +362,9 @@
             </section>
             <script src="blocks/sticky-scroll/script.js"></script>
             <link rel="stylesheet" href="blocks/process-step/style.css" media="all" />
-            <section class="theme-section process-step-section bg-dark">
+            <section class="theme-section process-step-section bg-dark with-tr-bl-line-vector">
+                <span class="tr-line-vector"></span>
+                <span class="bl-line-vector"></span>
                 <div class="container">    
                     <div class="row">
                         <div class="col-12">              
@@ -447,7 +450,7 @@
                                             </div>
                                         </div>   
                                     </div>
-                                    <div class="lg:col-6">
+                                    <div class="lg:col-6 d-none lg:d-block">
                                         <div class="step-image-block">
                                             <div class="step-img media-block is-active" data-id="splide01-slide01">
                                                 <img src="uploads/img-process-step-1.jpg" alt="Planning / Research">
@@ -475,6 +478,17 @@
                                             </div>
                                         </div>
                                     </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="bottom-cta-block">
+                            <div class="cta-block">
+                                <div class="cta-info">
+                                    <div class="tagline">Make the Right Choice</div>
+                                    <h3 class="title">Looking for Dedicated UI/UX Designer and WordPress Developer?</h3>
+                                </div>
+                                <div class="cta-action">
+                                    <a href="#" class="btn btn-primary with-arrow">Get in Touch<span class="icon-arrow"><svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.66602 8.33329L8.33268 1.66663M3.33268 1.66663H8.33268V6.66663" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="currentColor"/></svg></span></a>
                                 </div>
                             </div>
                         </div>
@@ -571,6 +585,84 @@
                     </div>
                 </div>
             </section>
+            <link rel="stylesheet" href="blocks/testimonial/style.css" media="all" />
+            <section class="theme-section testimonial-section">
+                <div class="container">
+                    <div class="section-title">
+                        <div class="tagline">Testimonials</div>
+                        <h2 class="title">What Our Clients Say</h2>
+                    </div>
+                    <div class="testimonial-splide-wrapper">
+                        <div class="testimonial-quote">
+                            <span class="skyblue-circle-vector"></span>
+                            <div class="quote-img"><svg width="122" height="100" viewBox="0 0 122 100" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M73.0713 100L90.4538 49.1961H69.5303V0H122V44.0515L99.467 100H73.0713ZM3.5409 100L20.9235 49.1961H0V0H52.4697V44.0515L29.9367 100H3.5409Z" fill="#5446FF"/></svg></div>
+                        </div>
+                        <div class="testimonial-slider-block">
+                            <div class="splide testimonial-splide">
+                                <div class="splide__track">
+                                    <ul class="splide__list">
+                                        <li class="splide__slide">
+                                            <div class="testimonial-card">
+                                                <div class="testimonial-content">Jayesh is excellent. He has really mastered WordPress. Happy to work for you and always ready to help you in future. I enjoyed working with him and hope to have the opportunity to work with him again.</div>
+                                                <div class="testimonial-user">
+                                                    <h3 class="user-name">Kal Hadi</h3>
+                                                    <div class="project-name">Amananet Inc. (USA)</div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="splide__slide">
+                                            <div class="testimonial-card">
+                                                <div class="testimonial-content">Jayesh is a master of WordPress; he can customise any theme and create a very responsive website. His communication and meeting deadlines are fantastic. I have used him in all my jobs; he is my go-to for WordPress and HTML.</div>
+                                                <div class="testimonial-user">
+                                                    <h3 class="user-name">Denver Maloney (Australia)</h3>
+                                                    <div class="project-name">www.promovideocreator.com</div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="splide__slide">
+                                            <div class="testimonial-card">
+                                                <div class="testimonial-content">Jayesh is a phenomenal programmer. So happy to have been working with him.</div>
+                                                <div class="testimonial-user">
+                                                    <h3 class="user-name">Brandon Gutierrez (USA)</h3>
+                                                    <div class="project-name">www.ripbullnetworks.com</div>
+                                                </div>
+                                            </div>
+                                        </li>
+                                        <li class="splide__slide">
+                                            <div class="testimonial-card">
+                                                <div class="testimonial-content">Great work as always. <br> Speed, quality and communication are always excellent.</div>
+                                                <div class="testimonial-user">
+                                                    <h3 class="user-name">Jake Turner (Australia)</h3>
+                                                    <div class="project-name">www.potiondigital.com</div>
+                                                </div>
+                                            </div>
+                                        </li>
+
+                                    </ul>
+                                </div>
+                            </div>
+                            <div class="testimonial-user-img-nav">
+                                <div class="testimonial-user-img-track">
+                                    <button class="testimonial-user-img is-active" type="button">
+                                        <img src="uploads/img-testimonial-amananet.jpg" alt="Amananet Inc. (USA)">
+                                    </button>
+                                    <button class="testimonial-user-img" type="button">
+                                        <img src="uploads/img-testimonial-promovideocreator.jpg" alt="Promo Video Creator">
+                                    </button>
+                                    <button class="testimonial-user-img" type="button">
+                                        <img src="uploads/img-testimonial-ripbullnetworks.jpg" alt="Rip Bull Networks">
+                                    </button>
+                                    <button class="testimonial-user-img" type="button">
+                                        <img src="uploads/img-testimonial-potiondigital.jpg" alt="Potion Digital">
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </section>
+            <script src="blocks/testimonial/script.js"></script>
             <section class="theme-section related-post-section">
                 <div class="container">
                     <div class="section-title">

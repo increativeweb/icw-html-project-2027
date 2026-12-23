@@ -12,6 +12,11 @@
             .splide__slide {
                 height: auto;
                 min-height: 0;
+                &:last-child {
+                    .step-card {
+                        padding-bottom: 0;
+                    }
+                }
                 .step-card {
                     opacity: 0.45;
                     transition: opacity 0.5s ease;
@@ -74,6 +79,8 @@
             @media (max-width: 767px) {
                 @include flex-direction(column);
                 gap: 20px;
+                max-width: 300px;
+                padding: 20px 0 0;
             }
             .step-img {
                 display: none;
