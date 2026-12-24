@@ -76,11 +76,13 @@
             @include flexbox;
             @include align-items(flex-start);
             gap: 30px;
+            cursor: pointer;
             @media (max-width: 767px) {
                 @include flex-direction(column);
                 gap: 20px;
                 max-width: 300px;
                 padding: 20px 0 0;
+                cursor: auto;
             }
             .step-img {
                 display: none;

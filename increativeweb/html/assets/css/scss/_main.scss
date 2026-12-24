@@ -120,44 +120,76 @@
     background-size: contain;
     display: inline-block;   
     position: absolute;
-    height: 320px;
-    width: 375px;
+    width: clamp(200px, 29.3vw, 375px);
+    height: clamp(160px, 25vw, 320px);
     animation: vectorFlow 4s ease-in-out infinite;
     transform-origin: center;
+    z-index: -1;
 }
 .bl-line-vector {
     background: url('../images/img-bl-line-vector.svg') no-repeat center;
     background-size: contain;
     display: inline-block;   
     position: absolute;
-    width: 320px;
-    height: 375px;
+    width: clamp(160px, 25vw, 320px);
+    height: clamp(200px, 29.3vw, 375px);
     animation: blVectorMove 4s ease-in-out infinite;
     will-change: transform;
+    z-index: -1;
 }
 .tl-circle-vector {
     background: url('../images/img-tl-circle-vector.svg') no-repeat center;
     background-size: contain;
     display: inline-block;    
     position: absolute;
-    width: 220px;
-    height: 220px;
+    width: clamp(110px, 15vw, 220px);
+    height: clamp(110px, 15vw, 220px);
     animation: roundRotate 15s linear infinite;
+    z-index: -1;
+}
+.skyblue-circle-vector {
+    background: url('../images/img-skyblue-circle-vector.svg') no-repeat center;
+    background-size: contain;
+    display: inline-block;    
+    position: absolute;
+    width: clamp(90px, 15vw, 150px);
+    height: clamp(90px, 15vw, 150px);
+    animation: roundRotate 15s linear infinite;
+    z-index: -1;
 }
 .with-tl-circle-vector {
     .tl-circle-vector {                
         left: -50px;
         top: 25%;
+        @media (max-width: 1024px) {
+            left: auto;
+            right: -20px;
+        }
     }
 }
 .with-tr-bl-line-vector {
     .tr-line-vector {
         top: 2%;
         right: -70px;
+        @media (max-width: 1024px) {
+            top: -20px;
+        }
     }
     .bl-line-vector {
         left: -50px;
-        bottom: -10%;
+        bottom: -150px;
+        @media (max-width: 1024px) {
+            bottom: -100px;
+        }
+    }
+}
+.with-tr-line-vector {
+    .tr-line-vector {
+        top: -30px;
+        right: 40px;
+        @media (max-width: 1024px) {
+            right: -20px;
+        }
     }
 }
 @keyframes roundRotate {

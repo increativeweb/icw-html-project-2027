@@ -71,6 +71,30 @@
         });
     }
 
+    function bindSlideClick() {
+        slides.forEach(function (slide, index) {
+            slide.removeEventListener('click', slideClickHandler);
+        });
+
+        if (window.innerWidth > MOBILE_WIDTH) {
+            slides.forEach(function (slide) {
+                slide.addEventListener('click', slideClickHandler);
+            });
+        }
+    }
+
+    function slideClickHandler(event) {
+        const slide = event.currentTarget;
+        const index = slides.indexOf(slide);
+
+        if (index === -1 || index === currentIndex) return;
+
+        processStepSplide.go(index);
+    }
+
+// Initial binding
+bindSlideClick();
+
     function resetProgress() {
         slides.forEach(function (slide) {
             const fill = slide.querySelector('.step-progress-fill');
@@ -191,6 +215,8 @@
                 };
 
                 processStepSplide.refresh();
+
+                bindSlideClick();
 
                 resetProgress();
                 startAutoplay();
