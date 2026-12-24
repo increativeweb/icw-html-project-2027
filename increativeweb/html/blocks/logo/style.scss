@@ -1,6 +1,12 @@
 @import '../../assets/css/scss/mixins';
 .logo-section {
     padding: 90px 0;
+    @media (max-width: 1024px) {
+        padding: 60px 0;
+    }
+    @media (max-width: 767px) {
+        padding: 40px 0;
+    }
     .section-title {
         .title {
             font-weight: 400;

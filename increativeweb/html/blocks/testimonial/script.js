@@ -107,8 +107,9 @@ document.addEventListener('DOMContentLoaded', function () {
         arrows: false,
         pagination: false,
         drag: true,
-        speed: 800,
-        autoplay: false,
+        interval: 3000,
+        speed: 1000,
+        autoplay: true,
         pauseOnHover: true,
         pauseOnFocus: true
     });
