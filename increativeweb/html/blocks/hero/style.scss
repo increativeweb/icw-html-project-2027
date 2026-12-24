@@ -90,23 +90,13 @@
             }
             &::after {
                 content: '';
+                position: absolute;
+                inset: 0 -90px;
                 border-radius: 20px;
                 background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, rgba(84, 70, 255, 0.3) 0%, #07245F 100%);
-                border-radius: 20px;
-                width: calc(100% + 180px);
-                height: 100%;
-                display: block;
-                position: absolute;
-                top: 0;
-                left: -90px;
                 z-index: -1;
-                @media (max-width: 1400px) {
-                    width: calc(100% + 100px);
-                    left: -50px;
-                }
-                @media (max-width: 1280px) {
-                    width: calc(100% + 40px);
-                    left: -20px;
+                @media (max-width: 1400px) {                
+                    inset: 0 clamp(-90px, -2.5vw, -20px);
                 }
                 @media (max-width: 1024px) {
                     border-radius: 0;

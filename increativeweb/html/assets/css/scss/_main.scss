@@ -137,6 +137,17 @@
     will-change: transform;
     z-index: -1;
 }
+.br-line-vector {
+    background: url('../images/img-br-line-vector.svg') no-repeat center;
+    background-size: contain;
+    display: inline-block;   
+    position: absolute;
+    width: clamp(160px, 25vw, 320px);
+    height: clamp(200px, 29.3vw, 375px);
+    animation: blVectorMove 4s ease-in-out infinite;
+    will-change: transform;
+    z-index: -1;
+}
 .tl-circle-vector {
     background: url('../images/img-tl-circle-vector.svg') no-repeat center;
     background-size: contain;
@@ -190,6 +201,16 @@
         right: 40px;
         @media (max-width: 1024px) {
             right: -20px;
+        }
+    }
+}
+.with-br-line-vector {
+    .br-line-vector {
+        bottom: -100px;
+        right: 40px;
+        @media (max-width: 1024px) {
+            right: -20px;
+            bottom: -70px;
         }
     }
 }
@@ -262,6 +283,7 @@
         color: var(--bodyfont);
         h3 {
             color: var(--black);
+            margin-top: 30px;
             margin-bottom: 15px;
         }
     }
@@ -281,6 +303,58 @@
 
     & *:last-child {
         margin-bottom: 0px !important;
+    }
+}
+
+// Page Header
+.page-header {
+    padding: 30px 0 0;
+    --bg-1: var(--gradient-bg-1);
+    --bg-2: var(--gradient-bg-2);
+    @media (max-width: 1024px) {
+        padding: 0;
+    }
+    .header-content-block {
+        padding: 30px 0 70px;
+        position: relative;
+        z-index: 1;
+        @media (max-width: 1024px) {
+            padding: 30px 0 50px;
+        }
+        &::after {
+            content: '';
+            position: absolute;
+            inset: 0 -90px;
+            border-radius: 20px;
+            background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, var(--bg-1) 0%, var(--bg-2) 100%);
+            z-index: -1;
+            @media (max-width: 1400px) {                
+                inset: 0 clamp(-90px, -2.5vw, -20px);
+            }
+            @media (max-width: 1024px) {
+                border-radius: 0;
+            }
+        }
+        .section-title {
+            @include flexbox;
+            @include justify-content(space-between);
+            gap: 30px;
+            margin-bottom: 0;
+            @media (max-width: 767px) {
+                @include flex-direction(column);
+                gap: 10px;
+            }
+            .right-block {
+                max-width: 625px;
+            }
+            .title {
+                color: var(--white);
+                font-size: clamp(30px, 5vw, 36px);
+            }
+            .sort-info {
+                color: var(--gray);
+            }
+        }
     }
 }
 

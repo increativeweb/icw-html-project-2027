@@ -128,6 +128,7 @@ img {
 // Grid Gutter CSS
 .g-15 {
     --bs-gutter-x: 32px;
+    --bs-gutter-y: 30px;
     @media (max-width: 767px) {
         --bs-gutter-x: 20px;
     }
@@ -199,7 +200,7 @@ img {
     }
 }
 .bg-dark {
-    background-color: var(--darkblue) !important;
+    background-color: var(--darkblue) !important;   
     *:not(.tagline, .btn) {
         color: var(--white) !important;
     }
@@ -575,5 +576,71 @@ h5,
                 }
             }
         }
+    }
+}
+
+// Breadcrumb
+.breadcrumb {
+    margin-bottom: 40px;
+    @media (max-width: 767px) {
+        margin-bottom: 20px;
+    }
+    .breadcrumb-item {
+        @include align-items(center);
+        a {
+            font-size: 10px;
+            color: var(--white);
+            line-height: 1;
+            text-transform: uppercase;
+            color: rgba(#ffffff, 0.6);
+            text-decoration: none;
+            min-height: auto;
+            padding: 8px 0;
+            line-height: 1;
+            &:hover, &:focus {
+                color: var(--white);
+            }
+        }
+        &.active {
+            a {
+                pointer-events: none;
+                color: var(--white);
+            }
+        }
+    }    
+    .breadcrumb-item+.breadcrumb-item::before {
+        content: url('data:image/svg+xml,<svg width="5" height="8" viewBox="0 0 5 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.625 6.625L3.625 3.625L0.625 0.625" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="white" stroke-opacity="0.6"/></svg>');
+        background-size: contain;
+        background-repeat: no-repeat;
+        margin-top: -2px;
+        margin-inline-start: 6px;
+        margin-inline-end: 6px;
+    }
+}
+
+// Box List
+.box-list {
+    @include flexbox;
+    @include flex-wrap(wrap);
+    gap: 10px;
+    li {
+        padding: 7px 10px;
+        background: rgba(255, 255, 255, 0.04);
+        border: 1px solid rgba(255, 255, 255, 0.09);
+        border-radius: 4px;
+        font-size: 14px;
+        color: #F1F5F9;
+        line-height: 1;
+    }
+}
+
+// Animation
+.icw-anim { 
+    opacity: 0;
+    @include transform(translateY(32px));
+    transition: opacity .75s cubic-bezier(.16,1,.3,1),transform .75s cubic-bezier(.16,1,.3,1);
+    &.animated {
+        opacity: 1;
+        @include transform(none);
     }
 }

@@ -1,0 +1,19 @@
+@import '../../assets/css/scss/mixins';
+
+.full-image-section {
+    .content-block {
+        .title {
+            color: var(--darkblue);
+            margin-bottom: 20px;
+        }
+    }
+    .full-image-block {
+        margin-top: 50px;
+        @media (max-width: 1280px) {
+            margin-top: 40px;
+        }
+        @media (max-width: 1024px) {
+            margin-top: 30px;
+        }
+    }
+}

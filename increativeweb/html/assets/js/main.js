@@ -34,3 +34,21 @@ jQuery(document).ready(function ($) {
         }
     }
 });
+
+// icw-anim
+function playAnimReveal(section) {
+    section.querySelectorAll('.icw-anim').forEach((el, i) => {
+        el.classList.remove('animated');
+        const delay = i * 150;
+        setTimeout(() => { el.classList.add('animated'); }, delay);
+    });
+}
+const io = new IntersectionObserver((entries, observer) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) { playAnimReveal(entry.target); observer.unobserve(entry.target); }
+    });
+}, {
+    root: null, rootMargin: '0px 0px -20% 0px'
+});
+document.querySelectorAll('section').forEach(section => { io.observe(section); });
+// document.querySelectorAll('footer').forEach(section => { io.observe(section); });
