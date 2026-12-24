@@ -11,7 +11,7 @@ if (heroSlider) {
         pagination: slideLength > 1,
         drag: slideLength > 1,
         autoplay: slideLength > 1,
-        interval: 5000,
+        interval: 3000,
         speed: 1000,
         pauseOnHover: true,
         pauseOnFocus: false,

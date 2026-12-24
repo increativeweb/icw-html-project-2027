@@ -43,12 +43,9 @@
         }
         window.addEventListener("scroll", requestUpdate, {passive: true});
         window.addEventListener("resize", requestUpdate);
-
         section.querySelectorAll("img").forEach(function (img) {
             if (!img.complete) {
-                img.addEventListener("load", requestUpdate, {
-                    once: true
-                });
+                img.addEventListener("load", requestUpdate, {once: true});
             }
         });
         updateParts();
