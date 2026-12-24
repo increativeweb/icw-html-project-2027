@@ -595,10 +595,12 @@ h5,
             color: rgba(#ffffff, 0.6);
             text-decoration: none;
             min-height: auto;
-            padding: 8px 0;
+            padding: 6px 0;
             line-height: 1;
+            @include border-radius(2px);
             &:hover, &:focus {
                 color: var(--white);
+                background: transparent;
             }
         }
         &.active {

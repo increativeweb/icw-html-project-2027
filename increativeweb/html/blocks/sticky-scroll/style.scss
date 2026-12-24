@@ -111,7 +111,7 @@
             }
             .card-img {
                 text-align: center;
-                text-align: center;
+                max-width: 140px;
                 height: 100%;
                 @include flexbox;
                 @include align-items(center);

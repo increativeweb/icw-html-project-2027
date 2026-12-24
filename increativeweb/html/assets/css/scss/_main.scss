@@ -344,6 +344,9 @@
                 @include flex-direction(column);
                 gap: 10px;
             }
+            .left-block {
+                max-width: 520px;
+            }
             .right-block {
                 max-width: 625px;
             }

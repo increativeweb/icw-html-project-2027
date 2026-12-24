@@ -1,0 +1,93 @@
+@import '../../assets/css/scss/mixins';
+
+.services-card-section {
+    .service-card {
+        @include flexbox;
+        @include flex-direction(row);
+        height: 100%;
+        padding: 50px;
+        gap: 50px;
+        background: var(--white);
+        border: 1px solid #E2DFD5;
+        border-radius: 10px;
+        @include transition(0.3s, cubic-bezier(.16, 1, .3, 1));
+        @media (max-width: 1280px) {
+            padding: 30px;
+            gap: 30px;
+        }
+        @media (max-width: 767px) {
+            padding: 20px;
+            gap: 20px;
+        }
+        @media (max-width: 575px) {
+            @include flex-direction(column);
+        }
+        .card-img { 
+            max-width: 170px;
+            min-width: 170px;
+            @media (max-width: 767px) {
+                max-width: 120px;
+                min-width: 120px;
+            }
+            img {
+                width: 100%;
+                height: auto;
+            }
+        }
+        .card-body {
+            @include flexbox;
+            @include flex-direction(row);
+            gap: 50px;
+            @media (max-width: 1280px) {
+                gap: 30px;
+                @include flex-direction(column);
+            }
+            @media (max-width: 767px) {
+                gap: 20px;
+            }
+            .card-content {
+                .card-title {
+                    color: var(--darkblue);
+                    margin-bottom: 10px;
+                }
+                .card-action {
+                    margin-top: 20px;
+                }
+            }
+            .card-tags {
+                min-width: 470px;
+                max-width: 470px;
+                @media (max-width: 1280px) {
+                    min-width: 100%;
+                    max-width: 100%;
+                }
+                .tag-lists {
+                    @include flexbox;
+                    @include flex-wrap(wrap);
+                    gap: 10px 0;
+                    li {
+                        font-family: var(--font-geist-mono);
+                        font-size: 14px;
+                        color: var(--darkblue);
+                        &:not(:last-child) {
+                            &::after {
+                                content: '';
+                                display: inline-block;
+                                width: 1px;
+                                height: 14px;
+                                background: var(--primary);
+                                margin-inline-start: 8px;
+                                margin-inline-end: 8px;
+                                margin-bottom: -2px;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        &:hover, &:focus {
+            @include box-shadow(0 5px 20px 0 rgba(0, 0, 0, 0.07));
+            border-color: var(--primary);
+        }
+    }
+}
