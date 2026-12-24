@@ -55,6 +55,7 @@ body {
 :focus {
     box-shadow: none !important;
     outline: 2px solid var(--primary) !important;
+    @include border-radius(4px);
 }
 
 .clear {
@@ -127,6 +128,9 @@ img {
 // Grid Gutter CSS
 .g-15 {
     --bs-gutter-x: 32px;
+    @media (max-width: 767px) {
+        --bs-gutter-x: 20px;
+    }
 }
 .g-30 {
     --bs-gutter-x: 60px; 
@@ -301,7 +305,7 @@ img {
         }
     }
     &.btn-link-arrow {
-        @include border-radius(0);
+        @include border-radius(4px);
         position: relative;
         padding: 2px 15px 2px 0;
         border: none;

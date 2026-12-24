@@ -95,13 +95,10 @@
         max-width: 245px;
         margin-top: 25px;
         position: relative;
-        .testimonial-logo-track {
-            @include flexbox;
-            @include align-items(center);
-            @include justify-content(flex-start);
-            width: 100%;
-            gap: 0;
-        }
+        @include flexbox;
+        @include align-items(center);
+        @include justify-content(flex-start);
+        gap: 0;
         .testimonial-user-img {
             width: 50px;
             flex: 0 0 50px;
@@ -117,7 +114,7 @@
             background: var(--white);
             flex-shrink: 0;                   
             margin: 0 -9px;
-            transition: transform 5s cubic-bezier(.16, 1, .3, 1);
+            transition: transform 0.3s cubic-bezier(.16, 1, .3, 1);
             transform-origin: center;
             will-change: transform;
             @media (max-width: 767px) {
@@ -133,13 +130,7 @@
                 @include border-radius(50%);
                 opacity: 0.6;
             }
-            &:has(~ .testimonial-user-img.is-active) {                
-                // margin-left: -22px;
-            }
-
-            // All buttons before active button
             &.is-active ~ .testimonial-user-img {
-                // margin-right: -22px;
                 @for $i from 1 through 10 {
                     &:nth-child(#{$i}) {
                         z-index: 7 - $i;

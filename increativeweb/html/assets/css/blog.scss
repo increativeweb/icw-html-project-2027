@@ -19,6 +19,17 @@
             max-width: 300px;
         }
     }
+    @media (max-width: 575px) {
+        .row {
+            margin-left: -20px;
+            margin-right: -20px;
+            --bs-gutter-x: 0px;
+            width: auto;
+            & > [class*="col"] {
+                padding-left: 20px;
+            }
+        }
+    }
 }
 .post-card {
     @include flexbox;

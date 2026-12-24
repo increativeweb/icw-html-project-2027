@@ -162,6 +162,7 @@
         left: -50px;
         top: 25%;
         @media (max-width: 1024px) {
+            top: 130px;
             left: auto;
             right: -20px;
         }
@@ -355,12 +356,20 @@
     margin-top: 80px;
     padding-top: 50px;
     border-top: 1px solid rgba(226, 223, 213, 0.2);
+    @media (max-width: 1024px) {
+        margin-top: 60px;
+        padding-top: 40px;
+    }
+    @media (max-width: 767px) {
+        margin-top: 40px;
+        padding-top: 20px;
+    }
     .cta-block {
         @include flexbox;
         @include align-items(center);
         @include justify-content(space-between);
         @include flex-wrap(wrap);
-        gap: 30px;
+        gap: 20px;
         .cta-info {
             max-width: 600px;
             .tagline {

@@ -1,158 +1,96 @@
-(function () {
+
+(function ($) {
     'use strict';
-    const section = document.querySelector('.process-step-block');
-    if (!section || typeof Splide === 'undefined') return;
-    const sliderElement = section.querySelector('.process-step-splide');
-    const imageItems = section.querySelectorAll('.step-image-block .step-img');
-    if (!sliderElement || !imageItems.length) return;
-    const slides = Array.from(sliderElement.querySelectorAll('.splide__slide'));
-    if (!slides.length) return;
-    const AUTOPLAY_DELAY = 3000;
-    const MOBILE_WIDTH = 767;
-    let isInView = false;
-    let animationFrame = null;
-    let startTime = 0;
-    let elapsed = 0;
-    let currentIndex = 0;
-    slides.forEach(function (slide) {
-        const card = slide.querySelector('.step-card');
-        if (!card || card.querySelector('.step-progress')) return;
-        const progress = document.createElement('div');
-        progress.className = 'step-progress';
-        progress.innerHTML = '<span class="step-progress-fill"></span>';
-        card.appendChild(progress);
-    });
-    const processStepSplide = new Splide(sliderElement, {
-        type: window.innerWidth < MOBILE_WIDTH ? 'loop' :'slide',
-        direction: window.innerWidth < MOBILE_WIDTH ? 'ltr' : 'ttb',
-        height: window.innerWidth < MOBILE_WIDTH ? undefined : '520px',
-        perPage: 1,
-        perMove: 1,
-        arrows: false,
-        pagination: false,
-        drag: false,
-        keyboard: false,
-        wheel: false,
-        autoplay: false,
-        rewind: true,
-        speed: 700,
-        waitForTransition: true,
-        gap: window.innerWidth < MOBILE_WIDTH ? '20px' : 0,
-        autoWidth: window.innerWidth < MOBILE_WIDTH ? true : false        
-    });
-    function updateActiveStep(index) {
-        currentIndex = index;
-        slides.forEach(function (slide, i) {
-            slide.classList.toggle('is-active-step', i === index);
-        });
-        imageItems.forEach(function (item, i) {
-            item.classList.toggle('is-active', i === index);
-        });
-    }
-    function bindSlideClick() {
-        slides.forEach(function (slide, index) {
-            slide.removeEventListener('click', slideClickHandler);
-        });
-        if (window.innerWidth > MOBILE_WIDTH) {
-            slides.forEach(function (slide) {
-                slide.addEventListener('click', slideClickHandler);
+    $('.process-step-block').each(function () {
+        const section = $(this);
+        const cards = section.find('.step-card');
+        const images = section.find('.step-image-block .step-img[data-step-img]');
+        const content = section.find('.process-step-content');
+        if (!cards.length || !content.length) return;
+        const container = content[0];
+        const delay = 3000;
+        let activeIndex = Math.max(0, cards.index(cards.filter('.is-active').first()));
+        let autoplayTimer;
+        let scrollTimer;
+        let isProgrammaticScroll = false;
+        let lastManualIndex = 0;
+        function updateActive(index) {
+            if (index < 0 || index >= cards.length) return;
+            activeIndex = index;
+            const step = cards[index].dataset.step;
+            cards.removeClass('is-active');
+            images.removeClass('is-active');
+            $(cards[index]).addClass('is-active');
+            images.filter('[data-step-img="' + step + '"]').addClass('is-active');
+        }
+        function moveCard(index) {
+            if (window.innerWidth >= 767) return;
+            const card = cards[index];
+            const left = card.getBoundingClientRect().left - container.getBoundingClientRect().left + container.scrollLeft;
+            isProgrammaticScroll = true;
+            container.scrollTo({
+                left: left,
+                behavior: 'smooth'
             });
+            setTimeout(function () {
+                isProgrammaticScroll = false;
+            }, 600);
         }
-    }
-    function slideClickHandler(event) {
-        const slide = event.currentTarget;
-        const index = slides.indexOf(slide);
-        if (index === -1 || index === currentIndex) return;
-        processStepSplide.go(index);
-    }
-    bindSlideClick();
-    function resetProgress() {
-        slides.forEach(function (slide) {
-            const fill = slide.querySelector('.step-progress-fill');
-            if (fill) fill.style.width = '0%';
+        function goToStep(index) {
+            updateActive(index);
+            moveCard(index);
+        }
+        function nextStep() {
+            const nextIndex = (activeIndex + 1) % cards.length;
+            lastManualIndex = nextIndex;
+            goToStep(nextIndex);
+        }
+        function startAutoplay() {
+            clearInterval(autoplayTimer);
+            autoplayTimer = setInterval(nextStep, delay);
+        }
+        section.on('click', '.step-card', function () {
+            const index = cards.index(this);
+            goToStep(index);
+            startAutoplay();
         });
-        elapsed = 0;
-        startTime = performance.now();
-    }
-    function updateProgress(value) {
-        const activeSlide = slides[currentIndex];
-        if (!activeSlide) return;
-        const fill = activeSlide.querySelector('.step-progress-fill');
-        if (fill) {
-            fill.style.width = value + '%';
-        }
-    }
-    function stopAutoplay() {
-        if (animationFrame !== null) {
-            cancelAnimationFrame(animationFrame);
-            animationFrame = null;
-        }
-    }
-    function animateProgress(now) {
-        animationFrame = null;
-        if (!isInView) return;
-        const progress = Math.min(((now - startTime + elapsed) / AUTOPLAY_DELAY) * 100,100);
-        updateProgress(progress);
-        if (progress >= 100) {
-            processStepSplide.go('>');
-            return;
-        }
-        animationFrame = requestAnimationFrame(animateProgress);
-    }
-    function startAutoplay() {
-        if (!isInView || animationFrame !== null) return;
-        startTime = performance.now();
-        animationFrame = requestAnimationFrame(animateProgress);
-    }
-    function pauseAutoplay() {
-        if (animationFrame !== null) {
-            elapsed += performance.now() - startTime;
-            stopAutoplay();
-        }
-    }
-    processStepSplide.on('mounted', function () {
-        updateActiveStep(processStepSplide.index);
-        resetProgress();
-    });
-    processStepSplide.on('move', function (newIndex) {
-        stopAutoplay();
-        updateActiveStep(newIndex);
-        resetProgress();
-    });
-    processStepSplide.on('moved', function () {startAutoplay();});
-    processStepSplide.mount();
-    const observer = new IntersectionObserver(function (entries) {
-        entries.forEach(function (entry) {
-            if (entry.isIntersecting) {
-                isInView = true;
-                startAutoplay();
-            } else {
-                pauseAutoplay();
-                isInView = false;
-            }
+        section.on('mouseenter', '.step-card', function () {
+            goToStep(cards.index(this));
+            startAutoplay();
         });
-    }, {
-        root: null,
-        rootMargin: '-20% 0px -20% 0px',
-        threshold: 0
-    });
-    observer.observe(section);
-    let resizeTimer;
-    window.addEventListener('resize', function () {
-        clearTimeout(resizeTimer);
-        resizeTimer = setTimeout(function () {
-            const direction = window.innerWidth < MOBILE_WIDTH ? 'ltr' : 'ttb';
-            if (processStepSplide.options.direction !== direction) {
-                pauseAutoplay();
-                processStepSplide.options = {
-                    direction: direction,
-                    height: direction === 'ltr' ? null : '520px'
-                };
-                processStepSplide.refresh();
-                bindSlideClick();
-                resetProgress();
-                startAutoplay();
+        section.on('focusin', '.step-card', function () {
+            goToStep(cards.index(this));
+            startAutoplay();
+        });
+        function detectActiveCard() {
+            const containerRect = container.getBoundingClientRect();
+            let closestIndex = 0;
+            let minDistance = Infinity;
+            cards.each(function (index) {
+                const rect = this.getBoundingClientRect();
+                if (rect.right <= containerRect.left ||
+                    rect.left >= containerRect.right) return;
+                const distance = Math.abs(rect.left - containerRect.left);
+                if (distance < minDistance) {
+                    minDistance = distance;
+                    closestIndex = index;                  
+                }
+            });
+            return closestIndex;
+        }
+        content.on('scroll', function () {
+            if (window.innerWidth >= 767) return;
+            if (isProgrammaticScroll) {
+                isProgrammaticScroll = false;
             }
-        }, 200);
+            clearTimeout(scrollTimer);
+            scrollTimer = setTimeout(function () {
+                const index = detectActiveCard();
+                updateActive(index);
+                startAutoplay();
+            }, 100);
+        });
+        updateActive(activeIndex);
+        startAutoplay();
     });
-})();
+})(jQuery);
