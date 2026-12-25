@@ -1,0 +1,46 @@
+<svg width="1820" height="660" viewBox="0 0 1820 660" fill="none" xmlns="http://www.w3.org/2000/svg">
+<mask id="mask0_2088_65160" style="mask-type:luminance" maskUnits="userSpaceOnUse" x="0" y="-58" width="1820" height="777">
+<path d="M1820 -58H0V719H1820V-58Z" fill="url(#paint0_radial_2088_65160)"/>
+</mask>
+<g mask="url(#mask0_2088_65160)">
+<path d="M-1220 719L127 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-1220 -58L127 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M-1025 719L322 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-1025 -58L322 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M-830 719L517 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-830 -58L517 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M-635 719L712 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-635 -58L712 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M-440 719L907 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-440 -58L907 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M-245 719L1102 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-245 -58L1102 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M-50 719L1297 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M-50 -58L1297 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M145 719L1492 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M145 -58L1492 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M340 719L1687 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M340 -58L1687 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M535 719L1882 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M535 -58L1882 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M730 719L2077 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M730 -58L2077 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M925 719L2272 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M925 -58L2272 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M1120 719L2467 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M1120 -58L2467 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M1315 719L2662 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M1315 -58L2662 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M1510 719L2857 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M1510 -58L2857 719" stroke="white" stroke-opacity="0.2"/>
+<path d="M1705 719L3052 -58" stroke="white" stroke-opacity="0.2"/>
+<path d="M1705 -58L3052 719" stroke="white" stroke-opacity="0.2"/>
+</g>
+<defs>
+<radialGradient id="paint0_radial_2088_65160" cx="0" cy="0" r="1" gradientUnits="userSpaceOnUse" gradientTransform="translate(910 330.5) scale(1010.01 1065.5)">
+<stop/>
+<stop offset="0.55"/>
+<stop offset="1" stop-color="white"/>
+</radialGradient>
+</defs>
+</svg>
