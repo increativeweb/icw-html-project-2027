@@ -54,7 +54,6 @@ body {
 
 :focus {
     box-shadow: none !important;
-    outline: 2px solid var(--primary) !important;
     @include border-radius(4px);
 }
 
@@ -273,6 +272,17 @@ img {
             }
         }
     }
+    &.with-icon {
+        .icon {
+            line-height: 0.7;
+            img {
+                width: 16px;
+                height: 16px;
+                flex: none;
+                margin-top: -1px;
+            }
+        }
+    }
     &.btn-primary {
         background: var(--darkblue);
         color: var(--white);
@@ -294,15 +304,13 @@ img {
             }
         }
     }
-    &.btn-outline-gray {
-        border-color: var(--lightgray);
+    &.btn-outline-white {
+        border-color: rgba(#ffffff, 0.2);
+        color: var(--white);
         background: transparent;
-        font-weight: 400;
-        font-size: 16px;
-        color: var(--darkblue);
         &:hover, &:focus {
-            background: var(--darkgray);
-            border-color: var(--darkblue);
+            background: var(--primary);
+            border-color: var(--primary);
         }
     }
     &.btn-link-arrow {
@@ -620,19 +628,22 @@ h5,
     }
 }
 
-// Box List
-.box-list {
-    @include flexbox;
-    @include flex-wrap(wrap);
-    gap: 10px;
-    li {
-        padding: 7px 10px;
-        background: rgba(255, 255, 255, 0.04);
-        border: 1px solid rgba(255, 255, 255, 0.09);
-        border-radius: 4px;
-        font-size: 14px;
-        color: #F1F5F9;
-        line-height: 1;
+// ICW Tags List
+.icw-tag-list {
+    margin-top: 15px;
+    ul {
+        @include flexbox;
+        @include flex-wrap(wrap);
+        gap: 10px;
+        li {
+            padding: 7px 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.09);
+            border-radius: 4px;
+            font-size: 14px;
+            color: #F1F5F9;
+            line-height: 1;
+        }
     }
 }
 

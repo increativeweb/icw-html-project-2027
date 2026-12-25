@@ -1,0 +1,164 @@
+@import '../../assets/css/scss/mixins';
+
+.cta-section {
+    .cta-block {
+        background: var(--darkblue) url('../../assets/images/img-cta-bg-top.svg') no-repeat top left;
+        background-size: contain;
+        @include border-radius(20px);
+        position: relative;
+        padding: 125px 30px;
+        z-index: 1;
+        @media (max-width: 1024px) {
+            padding: 90px 30px;
+        }
+        &::after {
+            content: '';
+            background: url('../../assets/images/img-cta-bg-bottom.svg') no-repeat bottom right;
+            background-size: contain;
+            display: inline-block;
+            position: absolute;
+            bottom: 0;
+            right: 0;
+            width: 50%;
+            height: 100%;
+            z-index: -1;
+            @media (max-width: 1024px) {
+                width: 100%;
+                height: 70%;
+            }
+        }
+        .cta-vectors {
+            & > * {
+                position: absolute;
+                display: inline-block;
+                background-size: contain !important;
+            }
+            .vector-1 {
+                width: 180px;
+                height: 160px;
+                background: url('../../assets/images/img-cta-vector-1.svg') no-repeat center center;
+                bottom: 116px;
+                right: 34px;
+                animation: vectorFloat 4s ease-in-out infinite;
+                will-change: transform;
+                z-index: 1;
+                @media (max-width: 1280px) {
+                    width: 110px;
+                    height: 90px;
+                    right: 20px;
+                }
+                @media (max-width: 767px) {
+                    width: 90px;
+                    height: 70px;
+                    right: 10px;
+                    bottom: 20px;
+                }
+            }
+            .vector-2 {
+                width: 160px;
+                height: 150px;
+                background: url('../../assets/images/img-cta-vector-2.svg') no-repeat center center;
+                bottom: 20px;
+                right: 265px;
+                animation: blVectorMove 4s ease-in-out infinite;
+                will-change: transform;
+                z-index: 1;
+                @media (max-width: 1280px) {
+                    width: 100px;
+                    height: 90px;
+                    right: 155px;
+                }
+                @media (max-width: 767px) {
+                    display: none;
+                }
+            }
+            .vector-3 {
+                width: 165px;
+                height: 180px;
+                background: url('../../assets/images/img-cta-vector-3.svg') no-repeat center center;
+                top: 30px;
+                left: 75px;
+                animation: vectorMove 4s ease-in-out infinite;
+                will-change: transform;
+                z-index: 1;
+                @media (max-width: 1280px) {
+                    width: 105px;
+                    height: 110px;
+                    left: 30px;
+                }
+                @media (max-width: 767px) {
+                    width: 70px;
+                    height: 70px;
+                    top: 10;
+                    left: 10px;
+                }
+            }
+            .vector-line {
+                width: clamp(140px, 25vw, 335px);
+                height: clamp(110px, 25vw, 220px);
+                background: url('../../assets/images/img-cta-vector-line.svg') no-repeat center center;
+                bottom: 0px;
+                left: -205px;
+                animation: vectorFlow 4s ease-in-out infinite;
+                will-change: transform;
+                z-index: 1;
+                @media (max-width: 1024px) {
+                    left: -100px;
+                }
+                @media (max-width: 767px) {
+                    left: -50px;
+                }
+            }
+            .vector-circle {
+                width: 165px;
+                height: 165px;
+                background: url('../../assets/images/img-cta-circle-vector.svg') no-repeat center center;
+                top: 15px;
+                right: -115px;
+                animation: roundRotate 6s linear infinite;
+                z-index: 1;
+                @media (max-width: 1280px) {
+                    width: 110px;
+                    height: 110px;
+                    right: -65px;
+                }
+                @media (max-width: 767px) {
+                    width: 60px;
+                    height: 60px;
+                    right: -20px;
+                }
+            }
+        }
+    }
+    .section-title {
+        text-align: center;
+        max-width: 485px;
+        margin: 0 auto;
+        z-index: 2;
+        .title {
+            color: var(--white);
+        }
+        .sort-info {
+            color: var(--gray);
+        }
+        .action {
+            @include justify-content(center);
+        }
+    }
+}
+@keyframes vectorMove {
+    0%, 100% {
+        transform: translate(0, 0);
+    }
+    50% {
+        transform: translate(12px, -12px);
+    }
+}
+@keyframes vectorFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(10px);
+    }
+}

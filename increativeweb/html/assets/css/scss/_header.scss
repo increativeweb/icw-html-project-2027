@@ -35,6 +35,7 @@
         }
         a {
             font-size: 14px; 
+            font-family: 'Geist', sans-serif;
             &.btn-link-arrow {
                 svg {    
                     margin-top: 1px;       
@@ -244,6 +245,35 @@
                                                 font-weight: 400;
                                                 font-size: 12px;
                                                 color: #A9AEB8;
+                                                ul {
+                                                    li {
+                                                        font-weight: 500;
+                                                        font-size: 12px;
+                                                        color: var(--white);
+                                                        @include flexbox;
+                                                        @include align-items(flex-start);
+                                                        padding: 8px 0;
+                                                        &:first-child {
+                                                            padding-top: 0;
+                                                        }
+                                                        &:last-child {
+                                                            padding-bottom: 0;
+                                                        }
+                                                        &:not(:last-child) {
+                                                            border-bottom: 1px solid rgba(226, 223, 213, 0.2);
+                                                        }
+                                                        &::before {
+                                                            content: '';
+                                                            background: url('data:image/svg+xml,<svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.75 3.75L8.75 3.75M5.45 0.75L8.75 3.75L5.45 6.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84 70 255)"/></svg>') no-repeat center center;
+                                                            width: 10px;
+                                                            height: 8px;
+                                                            background-size: contain;
+                                                            display: inline-block;
+                                                            margin-top: 5px;
+                                                            margin-right: 10px;
+                                                        }
+                                                    }
+                                                }
                                             }
                                         }
                                     }

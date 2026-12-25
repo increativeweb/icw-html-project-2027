@@ -144,7 +144,7 @@
     position: absolute;
     width: clamp(160px, 25vw, 320px);
     height: clamp(200px, 29.3vw, 375px);
-    animation: blVectorMove 4s ease-in-out infinite;
+    animation: vectorFlow 4s ease-in-out infinite;
     will-change: transform;
     z-index: -1;
 }
@@ -165,7 +165,7 @@
     position: absolute;
     width: clamp(90px, 15vw, 150px);
     height: clamp(90px, 15vw, 150px);
-    animation: roundRotate 15s linear infinite;
+    animation: roundRotate 7s linear infinite;
     z-index: -1;
 }
 .with-tl-circle-vector {
@@ -218,8 +218,11 @@
     from {
         transform: rotate(0deg);
     }
+    50% {
+        transform: rotate(25deg);
+    }
     to {
-        transform: rotate(360deg);
+        transform: rotate(0deg);
     }
 }
 @keyframes vectorFlow {
@@ -312,27 +315,28 @@
     --bg-1: var(--gradient-bg-1);
     --bg-2: var(--gradient-bg-2);
     @media (max-width: 1024px) {
-        padding: 0;
+        padding: 10px 0 0;
     }
     .header-content-block {
         padding: 30px 0 70px;
         position: relative;
         z-index: 1;
         @media (max-width: 1024px) {
-            padding: 30px 0 50px;
+            padding: 30px 10px;
         }
         &::after {
             content: '';
             position: absolute;
             inset: 0 -90px;
-            border-radius: 20px;
+            @include border-radius(20px);
             background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, var(--bg-1) 0%, var(--bg-2) 100%);
             z-index: -1;
             @media (max-width: 1400px) {                
                 inset: 0 clamp(-90px, -2.5vw, -20px);
             }
             @media (max-width: 1024px) {
-                border-radius: 0;
+                inset: 0 -10px;
+                @include border-radius(15px);
             }
         }
         .section-title {

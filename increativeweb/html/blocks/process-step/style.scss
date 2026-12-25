@@ -61,7 +61,7 @@
             @media (max-width: 767px) {
                 @include flex-direction(column);
                 gap: 20px;
-                max-width: 300px;
+                max-width: 280px;
                 padding: 20px 0 0;
                 cursor: auto;
                 &.is-active {
@@ -146,8 +146,8 @@
                 scroll-snap-type: x mandatory;
                 -webkit-overflow-scrolling: touch;
                 .step-card {
-                    max-width: 300px;
-                    min-width: 300px;
+                    max-width: 280px;
+                    min-width: 280px;
                     width: 100%;
                     flex-shrink: 0;
                     scroll-snap-align: start;
