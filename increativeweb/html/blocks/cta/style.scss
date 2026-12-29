@@ -137,6 +137,89 @@
             }
         }
     }
+    &.with-style-2 {
+        .cta-block {
+            .cta-vectors {            
+                .vector-1 {
+                    width: 150px;
+                    height: 100px;
+                    background: url('../../assets/images/img-cta2-vector-1.svg') no-repeat center center;
+                    bottom: 220px;
+                    right: 110px;
+                    animation: vectorFloat 4s ease-in-out infinite;
+                    will-change: transform;
+                    z-index: 1;
+                    @media (max-width: 1280px) {
+                        width: 90px;
+                        height: 90px;
+                        bottom: 180px;
+                        right: 70px;
+                    }
+                    @media (max-width: 767px) {
+                        display: none;
+                    }
+                }
+                .vector-2 {
+                    width: 145px;
+                    height: 170px;
+                    background: url('../../assets/images/img-cta2-vector-2.svg') no-repeat center center;
+                    bottom: 30px;
+                    right: 270px;
+                    animation: blVectorMove 4s ease-in-out infinite;
+                    will-change: transform;
+                    z-index: 1;
+                    @media (max-width: 1280px) {
+                        width: 90px;
+                        height: 90px;
+                        right: 155px;
+                    }
+                    @media (max-width: 1080px) {
+                        display: none;
+                    }
+                }
+                .vector-3 {
+                    width: 158px;
+                    height: 140px;
+                    background: url('../../assets/images/img-cta2-vector-3.svg') no-repeat center center;
+                    top: 30px;
+                    left: 75px;
+                    animation: vectorMove 4s ease-in-out infinite;
+                    will-change: transform;
+                    z-index: 1;
+                    @media (max-width: 1280px) {
+                        width: 90px;
+                        height: 110px;
+                        left: 30px;
+                    }
+                    @media (max-width: 767px) {
+                        width: 70px;
+                        height: 70px;
+                        left: 10px;
+                    }
+                }
+                .vector-4 {
+                    width: 130px;
+                    height: 145px;
+                    background: url('../../assets/images/img-cta2-vector-4.svg') no-repeat center center;
+                    bottom: 28px;
+                    right: 18px;
+                    animation: vectorMove 4s ease-in-out infinite;
+                    will-change: transform;
+                    z-index: 1;
+                    @media (max-width: 1280px) {
+                        width: 90px;
+                        height: 90px;
+                    }
+                    @media (max-width: 767px) {
+                        width: 70px;
+                        height: 70px;
+                        bottom: 10px;
+                        right: 70px;
+                    }
+                }
+            }
+        }
+    }
     .section-title {
         text-align: center;
         max-width: 485px;

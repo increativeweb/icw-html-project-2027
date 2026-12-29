@@ -1,0 +1,91 @@
+@import '../../assets/css/scss/mixins';
+
+.key-areas-section {
+    .media-block {
+        max-width: 440px;
+        @media (max-width: 767px) {
+            max-width: 50%;
+        }
+    }
+    .key-areas-list {
+        ul {
+            li {
+                display: grid;
+                grid-template-columns: 210px auto;
+                gap: 40px;
+                padding: 20px 0;
+                &:not(:last-child) {
+                    border-bottom: 1px solid rgba(#E2DFD5, 0.2);
+                }
+                @media (max-width: 1280px) {
+                    grid-template-columns: 1fr;
+                    gap: 10px;
+                }
+                .title {
+                    word-break: break-word;
+                    margin-bottom: 0;
+                }
+                .info {
+                    color: rgba(#ffffff, 0.7) !important;
+                }
+            }
+        }
+    }
+    .key-area-logos {
+        margin-top: 40px;
+        @media (max-width: 767px) {
+            margin-top: 20px;
+        }
+        .logo-lists {
+            @include flexbox;
+            @include flex-wrap(nowrap);
+            overflow: hidden;
+            overflow-x: auto;
+            scrollbar-width: none;
+            padding-bottom: 5px;
+            gap: 20px;
+            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            scroll-snap-type: x mandatory;
+            &::-webkit-scrollbar {
+                display: none;
+            }
+            li {
+                flex: 0 0 auto;
+                min-width: 0;
+                scroll-snap-align: start;
+                .img {
+                    @include flexbox;
+                    @include justify-content(center);
+                    @include align-items(center);
+                    padding: 8px 16px;
+                    background: rgba(255, 255, 255, 0.04);
+                    border: 1px solid rgba(255, 255, 255, 0.09);
+                    border-radius: 4px;
+                    min-height: 56px;
+                    max-height: 56px;
+                    box-sizing: border-box;
+                    img {
+                        display: block;
+                        width: auto;
+                        height: auto;
+                        max-width: 100%;
+                        max-height: 26px;
+                        object-fit: contain;
+                        flex-shrink: 0;
+                    }
+                }
+                span {
+                    font-family: var(--font-geist-mono);
+                    font-weight: 600;
+                    font-size: 16px;
+                    text-align: center;
+                    color: var(--primary) !important;
+                    display: block;
+                    margin-top: 10px;
+                    white-space: nowrap;
+                }
+            }
+        }
+    }
+}
