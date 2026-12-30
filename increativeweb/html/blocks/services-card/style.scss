@@ -1,6 +1,12 @@
 @import '../../assets/css/scss/mixins';
 
 .services-card-section {
+    &.with-br-line-vector {
+        .br-line-vector {
+            background: url('../../assets/images/img-tr-line-vector.svg') no-repeat center;
+            background-size: contain;
+        }
+    }
     .service-card {
         @include flexbox;
         @include flex-direction(row);
@@ -91,13 +97,133 @@
         }
     }
     .service-icon-cards-block {
+        .is-sticky {
+            position: sticky;
+            top: 120px;
+        }
         .service-card {
             @include flexbox;
             @include flex-direction(column);
             padding: 30px;
             background: #FFFFFF;
             border: 1px solid #E2DFD5;
+            @include border-radius(10px);
+            gap: 20px;
+            .card-title-info {
+                @include flexbox;
+                @include align-items(flex-start);
+                gap: 15px;
+                .card-icon {
+                    width: 40px;
+                    height: 40px;
+                    flex: none;
+                    @include border-radius(4px);
+                    overflow: hidden;
+                }
+                .card-info {
+                    .tagline {
+                        font-family: var(--font-geist-mono);
+                        font-size: 12px;
+                        color: var(--primary);
+                        margin-bottom: 5px;
+                    }
+                    .title {
+                        font-size: 18px;
+                        color: var(--darkblue);
+                        margin-bottom: 5px;
+                    }
+                    .info {
+                        font-size: 14px;
+                    }
+                }
+            }
+            .card-content {
+                font-size: 14px;
+                flex: 1 1 auto;
+                ul {
+                    li {
+                        @include flexbox;
+                        @include align-items(flex-start);
+                        gap: 10px;
+                        margin-bottom: 10px;
+                        &::before {
+                            content: '';
+                            background: url('data:image/svg+xml,<svg width="10" height="8" viewBox="0 0 10 8" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M0.75 3.75L8.75 3.75M5.45 0.75L8.75 3.75L5.45 6.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84, 70, 255)"/></svg>') no-repeat center;
+                            background-size: contain;
+                            display: inline-block;
+                            width: 10px;
+                            height: 8px;
+                            flex: none;
+                            margin-top: 6px;
+                        }
+                    }
+                }
+            }
+        }
+        .service-help-card {
+            @include flexbox;
+            @include flex-direction(column);
+            padding: 30px;
+            gap: 20px;
+            background: rgba(84, 70, 255, 0.03);
+            border: 2px solid var(--primary);
             border-radius: 10px;
+            .card-info {
+                .tagline {
+                    font-family: var(--font-geist-mono);
+                    font-size: 12px;
+                    color: var(--primary);
+                    margin-bottom: 5px;
+                }
+                .title {
+                    font-size: 18px;
+                    color: var(--darkblue);
+                    margin-bottom: 5px;
+                }
+                .info {
+                    font-size: 14px;
+                }
+            }
+            .card-content {
+                font-size: 14px;
+                flex: 1 1 auto;
+                ul {
+                    li {
+                        position: relative;
+                        padding-left: 34px;
+                        &:not(:last-child) {
+                            margin-bottom: 20px;
+                        }
+                        &::before {
+                            content: '';
+                            background: url('data:image/svg+xml,<svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="11" fill="rgb(84, 70, 255)" fill-opacity="0.09"/><path d="M7 13.4545C7 13.4545 8.07143 13.4545 9.5 16C9.5 16 13.4706 9.33333 17 8" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84, 70, 255)"/></svg>') no-repeat center;
+                            background-size: contain;
+                            display: inline-block;
+                            width: 24px;
+                            height: 24px;
+                            flex: none;
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                        }
+                        strong {
+                            display: block;
+                        }
+                    }
+                }
+            }
+        }
+        .service-cta-card {
+            @include border-radius(10px);
+            background: url('../../assets/images/img-service-cta-bg.png') no-repeat center right;
+            background-size: cover;
+            padding: 30px;
+            margin-top: 32px;
+            .title {
+                color: var(--white);
+                font-size: clamp(18px, 1.5vw, 24px);
+                margin-bottom: 20px;
+            }
         }
     }
 }
