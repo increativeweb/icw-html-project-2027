@@ -13,6 +13,13 @@
             border-bottom: 0;
             padding-bottom: 0;
         }
+        &.lg\:row-cols-6 {
+            margin-top: 60px;
+            .counter-card {
+                border-bottom: 0;
+                padding-bottom: 0;
+            }
+        }
         @media (max-width: 767px) {
             --bs-gutter-y: 20px;
         }

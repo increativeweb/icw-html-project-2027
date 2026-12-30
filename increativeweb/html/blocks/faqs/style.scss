@@ -1,0 +1,96 @@
+@import '../../assets/css/scss/mixins';
+
+.faqs-block {
+    border: 1px solid #E2DFD5;
+    @include border-radius(15px);
+    overflow: hidden;
+    .faq-item {
+        padding: 22px 25px;
+        background: var(--white);
+        @include transition(0.3s, cubic-bezier(.16, 1, .3, 1));
+        &:not(:last-child) {
+            border-bottom: 1px solid #E2DFD5;
+        }
+        @media (max-width: 1080px) {
+            padding: 20px;
+        }
+        .faq-title {
+            border: none;
+            @include box-shadow(none);
+            background: var(--white);
+            padding: 0;
+            @include flexbox;
+            @include align-items(flex-start);
+            @include justify-content(space-between);
+            gap: 15px;
+            width: 100%;
+            background: transparent;
+            h3 {
+                margin-bottom: 0;
+                line-height: 1.4;
+                font-size: 18px;
+                color: var(--darkblue);
+                text-align: left;
+                @include transition(0.3s, cubic-bezier(.16, 1, .3, 1));
+            }
+            .faq-btn {
+                background: url('data:image/svg+xml,<svg width="10" height="6" viewBox="0 0 10 6" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L5 5L9 1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84 70 255)"/></svg>') no-repeat center;
+                background-size: contain;
+                display: inline-block;
+                width: 10px;
+                height: 6px;
+                flex: none; 
+                margin-top: 10px;
+                margin-left: auto;
+                filter: brightness(0);
+                @include transition(0.3s, cubic-bezier(.16, 1, .3, 1));
+            }
+            &:hover, &:focus {
+                h3  {
+                    color: var(--primary);
+                }
+                .faq-btn {
+                    filter: unset;
+                }
+            }
+        }
+        .faq-body {
+            padding-top: 20px;
+            .faq-content {
+                font-size: 16px;
+                padding-right: 40px;
+                ul {
+                    @include flexbox;
+                    @include flex-wrap(wrap);
+                    gap: 10px 15px;
+                    li {
+                        @include flexbox;
+                        @include align-items(flex-start);
+                        gap: 10px;
+                        &::before {
+                            content: '';
+                            background: url('data:image/svg+xml,<svg width="14" height="12" viewBox="0 0 14 12" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 7.25049C1 7.25049 2.25 7.25049 3.91667 10.1672C3.91667 10.1672 8.549 2.52826 12.6667 1.00049" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(84, 70, 255)"/></svg>') no-repeat center;
+                            background-size: contain;
+                            display: inline-block;
+                            width: 14px;
+                            height: 12px;
+                            margin-top: 7px;
+                        }
+                    }
+                }
+            }
+        }
+        &.is-open {
+            background: #FCFCFC;
+            .faq-title {
+                h3 {
+                    color: var(--primary);
+                }
+                .faq-btn {
+                    filter: unset;
+                    @include transform(rotate(180deg));
+                }
+            }
+        }
+    }
+}

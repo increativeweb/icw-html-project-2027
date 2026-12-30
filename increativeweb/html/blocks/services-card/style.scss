@@ -90,4 +90,14 @@
             border-color: var(--primary);
         }
     }
+    .service-icon-cards-block {
+        .service-card {
+            @include flexbox;
+            @include flex-direction(column);
+            padding: 30px;
+            background: #FFFFFF;
+            border: 1px solid #E2DFD5;
+            border-radius: 10px;
+        }
+    }
 }
