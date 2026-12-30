@@ -1,0 +1,98 @@
+@import '../../assets/css/scss/mixins';
+
+.technologies-we-use-section {
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+    background: var(--darkblue) radial-gradient(103.75% 568.8% at 102.42% 58.84%, rgba(84, 70, 255, 0.6) 0%, #07245F 100%);
+    &::before {
+        content: '';
+        background: url('../../assets/images/img-technologies-use-bg.svg') no-repeat right center;
+        background-size: cover;
+        display: block;
+        width: 75%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+        z-index: -1;
+    }
+    .technologies-use-logo-block {
+        height: 640px;
+        @include flexbox;
+        @include align-items(center);
+        gap: 75px;
+        .icw-logo {
+            position: relative;
+            z-index: 1;
+            &::after {
+                content: '';
+                background: url('../../assets/images/img-technologies-use-lines.svg') no-repeat center;
+                width: 225px;
+                height: 555px;
+                display: block;
+                position: absolute;
+                right: -75px;
+                top: calc(50% + 25px);
+                transform: translateY(-50%);
+                z-index: -1;
+            }
+        }
+        .technologies-logo-block {
+            @include flexbox;
+            gap: 40px;
+            .logo-list {
+                @include flexbox;
+                @include flex-direction(column);
+                gap: 10px;
+                perspective: 800px;
+                &:first-child {
+                    margin-bottom: -50px;
+                }
+                &:last-child {
+                    margin-top: -50px;
+                }
+                .logo-item {
+                    @include flexbox;
+                    @include align-items(center);
+                    @include justify-content(center);
+                    @include flex-direction(column);
+                    gap: 6px;
+                    width: 150px;
+                    height: 98px;
+                    background: rgba(16, 20, 78, 0.3);
+                    border: 1px solid rgba(93, 95, 173, 0.8);
+                    @include border-radius(14px);
+                    padding: 8px;
+                    position: relative;
+                    transform-style: preserve-3d;
+                    backface-visibility: hidden;
+                    transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+                    transform-origin: center center;
+                    will-change: transform;
+                    &.is-flipping {
+                        transform: rotateX(90deg);
+                    }
+                    .logo-img {
+                        img {
+                            max-height: 36px;
+                        }
+                    }
+                    span {
+                        font-family: var(--font-geist-mono);
+                        font-style: normal;
+                        font-weight: 600;
+                        font-size: 16px;
+                        text-align: center;
+                        color: var(--white);
+                    }
+                    &.is-flipping {
+                        .logo-img {
+                            transform: rotateY(180deg);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
