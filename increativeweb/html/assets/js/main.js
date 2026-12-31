@@ -20,7 +20,7 @@ jQuery(document).ready(function ($) {
         if ($headerNote.length) {
             let isHidden = false;
             function headerNoteScroll() {
-                const shouldHide = $(window).scrollTop() > 100;
+                const shouldHide = $(window).scrollTop() > 50;
                 if (shouldHide === isHidden) return;
                 isHidden = shouldHide;
                 if (shouldHide) {
