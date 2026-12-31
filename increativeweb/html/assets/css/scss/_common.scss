@@ -141,7 +141,7 @@ img {
     }
 }
 .g-40 {
-    --bs-gutter-y: 30px;
+    --bs-gutter-y: 40px;
     --bs-gutter-x: 30px;
     @media (min-width: 1024px) {
         --bs-gutter-x: 50px;
@@ -151,7 +151,7 @@ img {
     }
 }
 .g-50 {
-    --bs-gutter-y: 30px;
+    --bs-gutter-y: 40px;
     --bs-gutter-x: 30px;
     @media (min-width: 1024px) {
         --bs-gutter-x: 60px;
@@ -161,7 +161,7 @@ img {
     }
 }
 .g-60 {
-    --bs-gutter-y: 30px;
+    --bs-gutter-y: 40px;
     --bs-gutter-x: 30px;
     @media (min-width: 1024px) {
         --bs-gutter-x: 70px; 
@@ -288,6 +288,7 @@ img {
         background: var(--darkblue);
         color: var(--white);
         border: 0;
+        overflow: hidden;
         &::before {
             content: "";
             z-index: -1;
@@ -295,13 +296,16 @@ img {
             background: linear-gradient(273.92deg, #07245F 0.7%, #5446FF 99.3%);
             position: absolute;
             inset: 0;
+            transform: scale(1);
+            transition: transform 0.3s cubic-bezier(.2, 0, 0, 1);
+            will-change: transform;
         }
         .icon-arrow {
             background: var(--primary);
         }
         &:hover, &:focus {
             &::before {
-                opacity: 0;
+                transform: scale(2);
             }
         }
     }
@@ -423,12 +427,12 @@ h5,
 
 h1,
 .h1 {
-    font-size: clamp(36px, 5vw, 52px);
+    font-size: clamp(32px, 5vw, 42px);
 }
 
 h2,
 .h2 {
-    font-size: clamp(30px, 3.6vw, 38px);
+    font-size: clamp(28px, 3.6vw, 32px);
 }
 
 h3,

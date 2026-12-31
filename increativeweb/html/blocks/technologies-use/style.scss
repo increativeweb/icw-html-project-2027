@@ -5,26 +5,72 @@
     position: relative;
     z-index: 1;
     background: var(--darkblue) radial-gradient(103.75% 568.8% at 102.42% 58.84%, rgba(84, 70, 255, 0.6) 0%, #07245F 100%);
+    .container > * {
+        z-index: 2;
+        position: relative;
+    }
     &::before {
         content: '';
         background: url('../../assets/images/img-technologies-use-bg.svg') no-repeat right center;
         background-size: cover;
         display: block;
-        width: 75%;
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        right: 0;
+    }
+    &::after {
+        content: '';
+        background: url('../../assets/images/img-technologies-use-bg-lines.svg') no-repeat right center;
+        background-size: contain;
+        display: block;
+        width: 100%;
         height: 100%;
         position: absolute;
         top: 0;
         right: 0;
         z-index: -1;
+        @media (max-width: 1280px) {  
+            background-size: contain !important;
+        }
+        @media (max-width: 1023px) {  
+            height: 60%;
+            top: auto;
+            bottom: 0;
+            background-size: 100% !important;
+        }
+        @media (max-width: 767px) {  
+            right: 15%;
+            bottom: -5%;
+            background-position: center center !important;
+        }
     }
     .technologies-use-logo-block {
         height: 640px;
         @include flexbox;
         @include align-items(center);
         gap: 75px;
+        z-index: 2;
+        @media (max-width: 1280px) {                        
+            gap: 50px;
+        }
+        @media (max-width: 1023px) {     
+            height: auto;                   
+            @include flex-direction(column-reverse);
+        }
+        @media (max-width: 767px) {     
+            gap: 60px;
+        }
         .icw-logo {
             position: relative;
             z-index: 1;
+            img {
+                min-width: 200px;
+                @media (max-width: 767px) {     
+                    max-width: 200px;
+                }
+            }
             &::after {
                 content: '';
                 background: url('../../assets/images/img-technologies-use-lines.svg') no-repeat center;
@@ -36,21 +82,57 @@
                 top: calc(50% + 25px);
                 transform: translateY(-50%);
                 z-index: -1;
+                @media (max-width: 1280px) {                        
+                    right: -50px;
+                }
+                @media (max-width: 1023px) {                        
+                    top: -203px;
+                    right: 33px;
+                    left: auto;
+                    transform: rotate(-90deg);
+                    width: 225px;
+                    height: 515px;
+                    background-size: contain !important;
+                }
+                @media (max-width: 767px) {                        
+                    background: url('../../assets/images/img-technologies-use-lines-m.svg') no-repeat center;
+                    transform: none;
+                    width: 230px;
+                    height: 80px;
+                    top: -60px;
+                    right: -15px;
+                }
             }
         }
         .technologies-logo-block {
             @include flexbox;
             gap: 40px;
+            @media (max-width: 1280px) {                        
+                gap: 20px;
+            }
+            @media (max-width: 1023px) {                        
+                @include flex-direction(column);
+            }
             .logo-list {
                 @include flexbox;
                 @include flex-direction(column);
                 gap: 10px;
                 perspective: 800px;
+                @media (max-width: 1023px) {  
+                    @include flex-direction(row);
+                }
                 &:first-child {
                     margin-bottom: -50px;
+                    @media (max-width: 1023px) { 
+                        margin-bottom: 0;
+                        gap: 8px;
+                    }
                 }
                 &:last-child {
                     margin-top: -50px;
+                    @media (max-width: 1023px) { 
+                        margin-top: 0;
+                    }
                 }
                 .logo-item {
                     @include flexbox;
@@ -58,18 +140,32 @@
                     @include justify-content(center);
                     @include flex-direction(column);
                     gap: 6px;
-                    width: 150px;
-                    height: 98px;
+                    width: 100%;
+                    max-width: 150px;
+                    min-width: 150px;
                     background: rgba(16, 20, 78, 0.3);
                     border: 1px solid rgba(93, 95, 173, 0.8);
                     @include border-radius(14px);
-                    padding: 8px;
+                    padding: 18px 10px 12px;
                     position: relative;
                     transform-style: preserve-3d;
                     backface-visibility: hidden;
                     transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
                     transform-origin: center center;
                     will-change: transform;
+                    @media (max-width: 1280px) {                        
+                        max-width: 120px;
+                        min-width: 120px;
+                    }
+                    @media (max-width: 1023px) {                        
+                        max-width: 110px;
+                        min-width: 110px;
+                    }
+                    @media (max-width: 767px) {                        
+                        &:nth-child(n+4) {
+                            display: none;
+                        }
+                    }
                     &.is-flipping {
                         transform: rotateX(90deg);
                     }
@@ -85,10 +181,36 @@
                         font-size: 16px;
                         text-align: center;
                         color: var(--white);
+                        @media (max-width: 1023px) { 
+                            font-size: 14px;
+                        }
                     }
                     &.is-flipping {
                         .logo-img {
                             transform: rotateY(180deg);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    &.is-light {
+        background: var(--gray);
+        &::before {
+            background: url('../../assets/images/img-technologies-use-bg-light.svg') no-repeat right center;
+        }
+        &::after {
+            background: url('../../assets/images/img-technologies-use-bg-lines-light.svg') no-repeat right center;
+            z-index: 0;
+        }
+        .technologies-use-logo-block {      
+            .technologies-logo-block {
+                .logo-list {
+                    .logo-item {
+                        background: rgba(7, 36, 95, 0.04);
+                        border: 1px solid rgba(7, 36, 95, 0.09);
+                        span {
+                            color: var(--darkblue);
                         }
                     }
                 }
