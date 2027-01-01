@@ -84,3 +84,83 @@ $(window).on('load', function () {
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', updateFooterWidth);
 });
+
+// Case Study Filter Animation
+jQuery(function ($) {
+    'use strict';
+    var $tabs = $('.nav-filter li');
+    var $activeBg = $('.nav-filter .active-bg');    
+    function moveActiveBg() {
+        var tab = $tabs.filter('.active')[0];
+        if (!tab || !$activeBg.length) {
+            return;
+        }
+        $activeBg.css({
+            left: tab.offsetLeft + 'px',
+            width: tab.offsetWidth + 'px'
+        });
+    }
+    $tabs.on('click', function () {
+        if ($(this).hasClass('active')) {
+            return;
+        }
+        $tabs.removeClass('active').find('li').removeClass('active');
+        $(this).addClass('active').find('li').addClass('active');
+        moveActiveBg();
+    });    
+    moveActiveBg();
+    $(window).on('load', moveActiveBg);
+    var resizeTimer;
+    $(window).on('resize', function () {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(moveActiveBg, 100);
+    });
+});
+
+// Multiple Img Splide Slider 
+if ($('.multiple-img-splide').length) {
+    $('.multiple-img-splide').each(function () {
+        const $slider = $(this);
+        const slideLength = $slider.find('.splide__slide').length;
+        const multiImgSplide = new Splide(this, {
+            type: 'fade',
+            rewind: true,
+            arrows: false,
+            pagination: slideLength > 1,
+            drag: slideLength > 1,
+            autoplay: slideLength > 1,
+            interval: 5000,
+            speed: 1000,
+            pauseOnHover: true,
+            pauseOnFocus: false,
+            updateOnMove: true,
+            perPage: 1,
+            perMove: 1,
+            classes: {
+                pagination: 'splide__pagination is-light',
+            },
+        });
+        multiImgSplide.on('mounted resize', function () {
+            if (slideLength <= 1) {
+                multiImgSplide.options = {
+                    ...multiImgSplide.options,
+                    drag: false,
+                    arrows: false,
+                    pagination: false,
+                    autoplay: false,
+                };
+                $slider.addClass('slider-disabled');
+            } else {
+                multiImgSplide.options = {
+                    ...multiImgSplide.options,
+                    drag: true,
+                    pagination: true,
+                    autoplay: true,
+                };
+                $slider.removeClass('slider-disabled');
+            }
+            multiImgSplide.refresh();
+        });
+        multiImgSplide.mount();
+    });
+}

@@ -17,6 +17,7 @@
         <link href="assets/css/bootstrap.min.css" rel="stylesheet">
         <link rel="stylesheet" href="assets/css/splide.css" media="all" />
         <link rel="stylesheet" href="assets/css/glightbox.css" media="all" />
+        <link rel="stylesheet" href="assets/css/case-study.css" media="all" />
         <link rel="stylesheet" href="assets/css/blog.css" media="all" />
         <link rel="stylesheet" href="assets/css/main.css" media="all" />
 
@@ -310,7 +311,7 @@
         </header>
         <main class="main-content-wrapper">
             <link rel="stylesheet" href="blocks/case-study-hero/style.css" media="all" />
-            <section class="case-study-hero-section pb-0" style="--gradient-bg-1: #EE5D24; --gradient-bg-2: #07245F;">
+            <section class="case-study-header" style="--gradient-bg-1: #EE5D24; --gradient-bg-2: #07245F;">
                 <div class="container">
                     <div class="header-content-block">
                         <nav aria-label="breadcrumb">
@@ -319,19 +320,238 @@
                                 <li class="breadcrumb-item active" aria-current="page"><a class="breadcrumb-link" href="#">Case Studies</a></li>
                             </ol>
                         </nav>
-                        <div class="row">
+                        <div class="row g-30">
                             <div class="md:col-6">
-                                <div class="section-title">
+                                <div class="case-study-title">
                                     <div class="case-study-logo"><img src="uploads/logo-eleanor-light.svg" alt="Eleanor"></div>
-                                    <h1 class="title">How InCreativeWeb Strengthened Eleanor Industries' Digital Presence</h1>
+                                    <h1 class="title">How InCreativeWeb <br class="d-none md:d-block">Strengthened Eleanor <br class="d-none md:d-block">Industries' Digital Presence</h1>
                                     <div class="action"><a href="case-studies-inner.html" class="btn btn-link-arrow link-white">Read More<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
                                 </div>
                             </div>
-                            <div class="md:col-6"></div>
+                            <div class="md:col-6 case-study-media">
+                                <div class="experience-stats-list counter-block">
+                                    <div class="info">
+                                        <div class="icon"><img src="uploads/icon-lock.svg" alt="Years of Experience"></div>
+                                        <div class="details">
+                                            <h3 class="counter count-number" data-countto="20" data-duration="2500"><span>0</span>+</h3>
+                                            <span>Years of Experience</span>
+                                        </div>
+                                    </div>
+                                    <div class="info">
+                                        <div class="icon"><img src="uploads/icon-chart.svg" alt="Projects Completed"></div>
+                                        <div class="details">
+                                            <h3 class="counter count-number" data-countto="46" data-duration="2500"><span>0</span>+</h3>
+                                            <span>Number of Projects Completed</span>
+                                        </div>
+                                    </div>
+                                    <div class="info">
+                                        <div class="icon"><img src="uploads/icon-clock.svg" alt="Hours Worked"></div>
+                                        <div class="details">
+                                            <h3 class="counter count-number" data-countto="50" data-duration="2500"><span>0</span>+</h3>
+                                            <span>Number of Hours Worked</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>
             </section> 
+            <script src="blocks/counter/script.js"></script>
+            <section class="theme-section cash-study-card-section pt-0">
+                <div class="container">
+                    <div class="section-title">
+                        <h2 class="title">All Client Stories</h2>
+                    </div>
+                    <div class="cash-studies-archive">
+                        <div class="container-async" id="container-async">
+                            <div class="cash-studies-categories">
+                                <ul class="nav-filter">
+                                    <li class="active"><a href="#all-cash-studies" data-filter="category" data-term="all-cash-studies">All</a></li>
+                                    <li><a href="#cms" data-filter="category" data-term="CMS">CMS</a></li>
+                                    <li><a href="#e-commerce" data-filter="category" data-term="E-Commerce">E-Commerce</a></li>
+                                    <li><a href="#wordpress" data-filter="category" data-term="WordPress">WordPress</a></li>
+                                    <li><a href="#social-media" data-filter="category" data-term="Social Media">Social Media</a></li>
+                                    <li class="active-bg"></li>
+                                </ul>
+                                <div class="ajax-cash-studies-search">
+                                    <form class="cash-studies-search" role="search" action="#" autocomplete="off">
+                                        <input id="q" aria-label="Search input" type="search" placeholder="Search" autocomplete="off" tabindex="-1">
+                                        <button type="button" class="q-search q-search-btn">
+                                            <span class="q-icon-search"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.53033 9.54073L13 13M11 6C11 8.7614 8.7614 11 6 11C3.23857 11 1 8.7614 1 6C1 3.23857 3.23857 1 6 1C8.7614 1 11 3.23857 11 6Z" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="white"/></svg></span>
+                                            <span class="q-icon-close"><svg width="15" height="15" viewBox="0 0 15 15" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M13.1876 1C13.4203 1 13.6139 1.07722 13.7683 1.23167C13.9227 1.38611 14 1.57969 14 1.8124C14 2.04095 13.9217 2.23349 13.7652 2.39001L8.64859 7.5L13.7652 12.6099C13.9217 12.7665 14 12.959 14 13.1876C14 13.4203 13.9227 13.6139 13.7683 13.7683C13.6139 13.9227 13.4203 14 13.1876 14C12.959 14 12.7665 13.9217 12.6099 13.7652L7.5 8.64859L2.39001 13.7652C2.23349 13.9217 2.04095 14 1.8124 14C1.57969 14 1.38611 13.9227 1.23167 13.7683C1.07722 13.6139 1 13.4203 1 13.1876C1 12.959 1.07826 12.7665 1.23479 12.6099L6.35141 7.5L1.23479 2.39001C1.07826 2.23349 1 2.04095 1 1.8124C1 1.57969 1.07722 1.38611 1.23167 1.23167C1.38611 1.07722 1.57969 1 1.8124 1C2.04095 1 2.23349 1.07826 2.39001 1.23479L7.5 6.35141L12.6099 1.23479C12.7665 1.07826 12.959 1 13.1876 1Z" fill="white"/></svg></span>
+                                        </button>
+                                        <span class="q-loader"><span class="icw-loading"></span></span>
+                                    </form>
+                                </div>
+                            </div>
+                            <div class="seperator container">
+                                <div class="status d-none"></div>
+                            </div>
+                            <div class="cash-studies-archive-list">
+                                <div class="row row-cols-1 sm:row-cols-2 lg:row-cols-4 g-15">
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-1.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-2.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-3.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-4.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-5.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-6.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-7.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-1.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-2.jpg" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-3.png" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-4.png" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="col">
+                                        <div class="case-study-card">
+                                            <div class="card-img"><img src="uploads/img-case-study-5.png" alt="How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence"></div>
+                                            <div class="card-body">
+                                                <div class="case-study-meta"><a href="#" class="category">CMS</a></div>
+                                                <h3 class="card-title"><a href="" class="stretched-link">How InCreativeWeb Strengthened Ramkrishna Diamonds' Digital Presence</a></h3>
+                                            </div>                                            
+                                            <div class="card-footer">
+                                                <div class="date">Dec. 07, 2026</div>
+                                                <div class="card-action"><a href="case-studies-inner.html" class="btn btn-link-arrow">Read Case Study<svg viewBox="0 0 13 20"><polyline points="0.5 19.5 3 19.5 12.5 10 3 0.5"></polyline></svg></a></div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
             <link rel="stylesheet" href="blocks/cta/style.css" media="all" />
             <section class="theme-section cta-section">
                 <div class="container">
@@ -445,6 +665,7 @@
         </footer>
         <script type="module" src="assets/js/bootstrap.min.js" crossorigin="anonymous"></script>
         <script src="assets/js/glightbox.min.js"></script>
+        <script src="assets/js/filter-case-studies.js"></script>
         <script src="assets/js/main.js"></script>
     </body>
 </html>

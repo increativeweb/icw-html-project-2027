@@ -1,0 +1,193 @@
+// @import '../../assets/css/scss/mixins';
+
+// .info-card-section {
+//     .info-card {
+//         @include flexbox;
+//         @include flex-direction(column);
+//         height: 100%;
+
+//         .card-img {
+//             margin-bottom: 20px;
+//             overflow: hidden;
+//             @include border-radius(0);
+
+//             img {
+//                 width: 100%;
+//                 height: 100%;
+//             }
+//         }
+
+//         .card-body {
+//             .card-title {
+//                 color: var(--darkblue);
+//                 margin-bottom: 10px;
+//             }
+
+//             .card-info {
+//                 color: var(--bodyfont);
+//             }
+//         }
+
+//         .card-tagline {
+//             font-weight: 400;
+//             font-size: 12px;
+//             color: var(--primary);
+//             font-family: var(--font-geist-mono);
+//             margin-bottom: 5px;
+//         }
+
+//         &:has(> .card-icon) {
+//             display: grid;
+//             grid-template-columns: auto minmax(0, 1fr);
+//             align-content: start;
+//             align-items: start;
+//             column-gap: 12px;
+//             padding: 24px;
+//             background-color: var(--white);
+//             border: 1px solid color-mix(in srgb, var(--darkblue) 12%, transparent);
+//             @include border-radius(8px);
+
+//             .card-icon {
+//                 color: var(--primary);
+//                 line-height: 0;
+//                 margin-top: 2px;
+
+//                 svg {
+//                     width: 24px;
+//                     height: 24px;
+//                 }
+//             }
+
+//             .card-body {
+//                 padding: 0;
+//             }
+//         }
+
+//         &.info-card-detailed {
+//             grid-template-columns: 40px minmax(0, 1fr);
+//             grid-template-rows: repeat(5, auto) 1fr;
+//             column-gap: 14px;
+//             padding: 20px;
+
+//             .card-icon {
+//                 grid-column: 1;
+//                 grid-row: 1 / span 3;
+//                 display: grid;
+//                 place-items: center;
+//                 width: 40px;
+//                 height: 40px;
+//                 margin: 0;
+//                 background: #5446FF17;
+//                 border-radius: 4px;
+//             }
+
+//             .card-body {
+//                 display: contents;
+//             }
+
+//             .card-tagline,
+//             .card-title,
+//             .card-main-info {
+//                 grid-column: 2;
+//             }
+
+//             .card-title {
+//                 margin: 0;
+//             }
+
+//             .card-main-info {
+//                 margin-top: 5px;
+//             }
+
+//             .card-info,
+//             .arrow-list,
+//             .action {
+//                 grid-column: 1 / -1;
+//             }
+
+//             .card-info {
+//                 margin-top: 20px;
+//             }
+
+//             .arrow-list {
+//                 display: flex;
+//                 flex-direction: column;
+//                 row-gap: 10px;
+//                 margin: 20px 0 0;
+
+//                 li {
+//                     margin: 0;
+//                 }
+//             }
+
+//             .action {
+//                 grid-row: 6;
+//                 margin-top: auto;
+//                 padding-top: 20px;
+//                 justify-self: start;
+//             }
+//             .check-list{
+//                 margin-top: 30px;
+//             }
+//         }
+//         &.card-border{
+//            background: #5446FF08;
+//            border: 2px solid #5446FF;
+
+//         }
+//     }
+// }
+
+@import '../../assets/css/scss/mixins';
+
+.info-card-section {
+    .info-card {
+        @include flexbox;
+        @include flex-direction(column);
+        height: 100%;
+
+        .card-img {
+            margin-bottom: 20px;
+            overflow: hidden;
+            @include border-radius(0);
+            img {
+                width: 100%;
+                height: 100%;
+            }
+        }
+        .card-body {
+            .card-title {
+                color: var(--darkblue);
+                margin-bottom: 10px;
+            }
+            .card-info {
+                color: var(--bodyfont);
+            }
+        }
+
+        &:has(> .card-icon) {
+            display: grid;
+            grid-template-columns: auto minmax(0, 1fr);
+            align-content: start;
+            align-items: start;
+            column-gap: 12px;
+            padding: 24px;
+            background-color: var(--white);
+            border: 1px solid color-mix(in srgb, var(--darkblue) 12%, transparent);
+            @include border-radius(8px);
+
+            .card-icon {
+                color: var(--primary);
+                line-height: 0;
+                margin-top: 2px;
+                svg {
+                    width: 24px;
+                    height: 24px;
+                }
+            }
+            .card-body {
+                padding: 0;
+            }
+        }
+    }
+}

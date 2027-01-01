@@ -223,6 +223,9 @@ img {
 .ratio-3x2 {
     --bs-ratio: 3 / 2;
 }
+.ratio-9x16 {
+    --bs-ratio: 9 / 16;
+}
 
 // Button CSS
 .btn {
@@ -235,7 +238,7 @@ img {
     padding: 10px 22px;
     border: 1px solid transparent;
     @include border-radius(50px);
-    font-size: 16px;
+    font-size: 14px;
     font-weight: 500;
     line-height: 1;
     z-index: 1;
@@ -329,8 +332,7 @@ img {
         background-repeat: no-repeat;
         background-size: 100% 1px;
         color: var(--primary);
-        gap: 0; 
-        font-family: var(--font-geist-mono);    
+        gap: 0;  
         min-height: 32px;
         &::after {
             content: '';
@@ -366,16 +368,16 @@ img {
             transition: stroke-dashoffset var(--stroke-duration, 0.15s) var(--stroke-easing, linear) var(--stroke-delay, 0s);
         }   
         &.link-white { 
-            background-image: linear-gradient(0deg, rgb(155, 146, 255) 0%, rgb(155, 146, 255) 100%);
+            background-image: linear-gradient(0deg, rgb(255, 255, 255) 0%, rgb(255, 255, 255) 100%);
             color: var(--white);
             svg {
-                stroke: rgb(155, 146, 255);
+                stroke: rgb(255, 255, 255);
             }
             &::after {
-                background: url('data:image/svg+xml,<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.66602 8.33329L8.33268 1.66663M3.33268 1.66663H8.33268V6.66663" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(155, 146, 255)"/></svg>') no-repeat center right;
+                background: url('data:image/svg+xml,<svg width="10" height="10" viewBox="0 0 10 10" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1.66602 8.33329L8.33268 1.66663M3.33268 1.66663H8.33268V6.66663" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round" stroke="rgb(255, 255, 255)"/></svg>') no-repeat center right;
             }
             &:hover, &:focus {
-                color: rgb(155, 146, 255);
+                color: rgb(255, 255, 255);
             }
         }
         &:hover, &:focus {

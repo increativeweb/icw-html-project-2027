@@ -1,0 +1,156 @@
+.job-application-section {
+
+    .row {
+        --bs-gutter-x: 70px;
+
+    }
+
+    .list-block {
+        position: relative;
+    }
+
+    .progress-line {
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        left: 7px;
+        width: 1px;
+        background: #E2DFD5;
+        pointer-events: none;
+
+        +.job-card {
+            padding-top: 0;
+        }
+    }
+
+    .progress-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 2px;
+        height: 0;
+        background: var(--primary);
+        transition: top .35s ease, height .35s ease;
+
+        &::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: -6px;
+            width: 14px;
+            height: 24px;
+            border-radius: 40px;
+            background: var(--primary);
+            box-shadow: 0 0 0 3px rgba(84, 70, 255, .25);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            transition: none;
+        }
+    }
+
+    .job-card {
+        display: grid;
+        grid-template-columns: 24px 1fr;
+        column-gap: 25px;
+        align-items: baseline;
+        margin-left: 8px;
+        padding: 20px 0 20px 33px;
+        border-bottom: 1px solid #E2DFD5;
+
+        &:last-child {
+            border-bottom: 0;
+            padding-bottom: 0;
+        }
+
+        @media (max-width: 575px) {
+            column-gap: 14px;
+            padding-left: 18px;
+        }
+    }
+
+    .card-number {
+        font-family: var(--font-geist-mono);
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--primary);
+    }
+
+    .card-title {
+        margin: 0 0 10px;
+        font-size: 20px;
+        line-height: 1.4;
+        color: var(--darkblue);
+    }
+
+    .card-content {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: #1F252EB2;
+    }
+
+    .contact-info-card {
+        margin-top: 60px;
+        padding: 30px;
+        background: var(--white);
+        border: 1px solid #E2DFD5;
+        border-radius: 10px;
+
+        @media(max-width:767px) {
+            padding: 20px;
+            margin-top: 30px;
+
+        }
+
+        .contact-info-card-body {
+            .contact-info-title {
+                font-size: 22px;
+                font-weight: 600;
+                color: var(--darkblue);
+                margin-bottom: 10px;
+            }
+
+            .contact-info-description {
+                font-size: 16px;
+                line-height: 24px;
+                margin-bottom: 30px;
+
+                @media(max-width:767px) {
+                    margin-bottom: 15px;
+                }
+            }
+
+            .contact-info-list {
+                display: flex;
+                flex-direction: column;
+                gap: 18px;
+
+                .contact-info-item {
+                    .contact-info-label {
+                        font-size: 14px;
+                        text-transform: uppercase;
+                        color: var(--primary);
+                        margin-bottom: 8px;
+                        font-family: var(--font-geist-mono);
+
+                    }
+
+                    .contact-info-link {
+                        font-size: 16px;
+                        color: var(--darkblue);
+
+
+                        &:hover {
+                            color: var(--primary);
+                            background-size: 100% 1px;
+                            text-decoration: underline;
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+
+}
