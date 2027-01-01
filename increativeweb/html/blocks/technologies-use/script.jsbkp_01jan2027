@@ -1,0 +1,36 @@
+(function ($) {
+    'use strict';
+    function initRandomLogoFlip() {
+        $('.logo-list').each(function () {
+            const $list = $(this);
+            const $items = $list.find('.logo-item');
+            if ($items.length < 2) return;
+            let isAnimating = false;
+            function randomFlip() {
+                if (isAnimating) return;
+                const total = $items.length;
+                const firstIndex = Math.floor(Math.random() * total);
+                let secondIndex = Math.floor(Math.random() * total);
+                while (secondIndex === firstIndex) {
+                    secondIndex = Math.floor(Math.random() * total);
+                }
+                const $first = $items.eq(firstIndex);
+                const $second = $items.eq(secondIndex);
+                isAnimating = true;
+                $first.add($second).addClass('is-flipping');
+                setTimeout(function () {
+                    const firstHTML = $first.html();
+                    const secondHTML = $second.html();
+                    $first.html(secondHTML);
+                    $second.html(firstHTML);
+                    $first.add($second).removeClass('is-flipping');
+                    isAnimating = false;
+                }, 350);
+            }
+            setInterval(randomFlip, 3000);
+        });
+    }
+    $(document).ready(function () {
+        initRandomLogoFlip();
+    });
+})(jQuery);

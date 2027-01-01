@@ -8,6 +8,9 @@
         }
     }
     .icon-card-block {
+        @media (max-width: 767px) {
+            margin: 0 30px;
+        }
         .icon-card {
             @include flexbox;
             @include flex-direction(column);

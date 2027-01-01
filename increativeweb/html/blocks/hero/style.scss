@@ -198,6 +198,37 @@
             }
         }
     }
+    .splide__slide {
+        &.is-active {
+            .hero-title {
+                h1 {
+                    animation: heroContentFade 0.8s both;
+                    animation-delay: 0.15s;
+                }
+
+                .sort-info {
+                    animation: heroContentFade 0.8s both;
+                    animation-delay: 0.35s;
+                }
+
+                .action {
+                    animation: heroContentFade 0.8s both;
+                    animation-delay: 0.55s;
+                }
+            }
+        }
+    }
+}
+@keyframes heroContentFade {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
 }
 @keyframes bounceDown {
     0% {

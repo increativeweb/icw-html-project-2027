@@ -30,7 +30,7 @@
     .image-content-block {
         position: relative;
         .media-block {
-            max-width: 440px;
+            max-width: 100%;
             @media (max-width: 767px) {
                 max-width: 50%;
             }
