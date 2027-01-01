@@ -311,11 +311,11 @@
 
 // Page Header
 .page-header {
-    padding: 30px 0 0;
+    padding: 30px 0 50px;
     --bg-1: var(--gradient-bg-1);
     --bg-2: var(--gradient-bg-2);
     @media (max-width: 1024px) {
-        padding: 10px 0 0;
+        padding: 10px 0 40px;
     }
     .header-content-block {
         padding: 30px 0 70px;
