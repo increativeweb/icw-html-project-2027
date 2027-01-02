@@ -565,19 +565,29 @@ h5,
 .splide__pagination {
     padding: 0;
     bottom: 10px;
+    left: 50%;
+    padding: 5px 8px;
+    gap: 4px;
+    background: rgba(7, 36, 95, 0.16);
+    border: 1px solid rgba(7, 36, 95, 0.08);
+    border-radius: 40px;
+    width: fit-content;
+    @include transform(translateX(-50%));
     li {
+        line-height: 0.7;
+        font-size: 0px;
         .splide__pagination__page {
             width: 10px;
             height: 10px;
             @include transform (unset);
             opacity: 1;
-            background: rgba(#F5F5F5, 0.4);
+            background: rgba(#5446FF, 0.3);
             border: 1px solid transparent;
             @include border-radius(8px);
-            margin: 0 3px;
+            margin: 0;
             @include transition(0.2s, ease-in-out);
             &.is-active {
-                background: var(--gray);
+                background: var(--primary);
                 width: 20px;
             }
         }
@@ -585,7 +595,7 @@ h5,
     &.is-light {
         li {
             .splide__pagination__page { 
-                background: rgba(#5446FF, 0.4);
+                background: rgba(#5446FF, 0.3);
                 &.is-active {
                     background: var(--primary);
                 }

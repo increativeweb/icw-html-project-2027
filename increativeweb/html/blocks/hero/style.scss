@@ -71,22 +71,33 @@
     &.with-bg {
         padding: 30px 0 50px;
         position: relative;
+        margin: 0 20px;
         @media (max-width: 1024px) {
-            padding: 20px 0 40px;
+            padding: 20px 0 40px; 
+            margin: 0 10px;
         }
         .row {
             @media (max-width: 767px) {
                 --bs-gutter-y: 0;
             }
         }
-        .hero-block {
+        .header-content-block {
+            height: 100%;
+            min-height: 500px;
+            width: 1480px;
+            max-width: none;
+            margin-inline: auto;
+            box-sizing: border-box;
+            overflow: hidden;
+            transition: none;
+            will-change: width;
             position: relative;
             z-index: 1;
             padding: 0;
-            height: 100%;
-            min-height: 500px;
+            background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, rgba(84, 70, 255, 0.3) 0%, #07245F 100%);
+            @include border-radius(20px);
             @media (max-width: 1024px) {
-                padding: 0 20px;
+                padding: 20px 0 0;
                 min-height: 400px;
             }
             & > .row {
@@ -98,21 +109,21 @@
                     @include flex-direction(column);
                 }
             }
-            &::after {
-                content: '';
-                position: absolute;
-                inset: 0 -90px;
-                border-radius: 20px;
-                background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, rgba(84, 70, 255, 0.3) 0%, #07245F 100%);
-                z-index: -1;
-                @media (max-width: 1400px) {                
-                    inset: 0 clamp(-90px, -2.5vw, -20px);
-                }
-                @media (max-width: 1024px) {
-                    inset: 0 0;
-                    @include border-radius(15px);
-                }
-            }
+            // &::after {
+            //     content: '';
+            //     position: absolute;
+            //     inset: 0 -90px;
+            //     border-radius: 20px;
+                
+            //     z-index: -1;
+            //     @media (max-width: 1400px) {                
+            //         inset: 0 clamp(-90px, -2.5vw, -20px);
+            //     }
+            //     @media (max-width: 1024px) {
+            //         inset: 0 0;
+            //         @include border-radius(15px);
+            //     }
+            // }
             &::before {
                 content: '';
                 position: absolute;
@@ -149,6 +160,8 @@
                     @include flex-direction(column);
                 }
                 .splide__pagination {
+                    left: 0;
+                    @include transform(translateX(0));
                     right: auto;
                     bottom: 30px;
                     @media (max-width: 1280px) {

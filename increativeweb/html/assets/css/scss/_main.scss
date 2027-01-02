@@ -312,33 +312,44 @@
 // Page Header
 .page-header {
     padding: 30px 0 50px;
+    margin: 0 20px;
     --bg-1: var(--gradient-bg-1);
     --bg-2: var(--gradient-bg-2);
     @media (max-width: 1024px) {
-        padding: 10px 0 40px;
+        padding: 10px 0 40px;    
+        margin: 0 10px;
     }
     .header-content-block {
-        padding: 30px 0 70px;
+        width: 1480px;
+        max-width: none;
+        margin-inline: auto;
+        box-sizing: border-box;
+        overflow: hidden;
+        transition: none;
+        will-change: width;
         position: relative;
         z-index: 1;
+        padding: 30px 0 70px;
+        background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, var(--bg-1) 0%, var(--bg-2) 100%);
+        @include border-radius(20px);
         @media (max-width: 1024px) {
-            padding: 30px 10px;
+            padding: 20px 0;
         }
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0 -90px;
-            @include border-radius(20px);
-            background: var(--darkblue) radial-gradient(46.6% 163.87% at 50% 50%, var(--bg-1) 0%, var(--bg-2) 100%);
-            z-index: -1;
-            @media (max-width: 1400px) {                
-                inset: 0 clamp(-90px, -2.5vw, -20px);
-            }
-            @media (max-width: 1024px) {
-                inset: 0 -10px;
-                @include border-radius(15px);
-            }
-        }
+        // &::after {
+        //     content: '';
+        //     position: absolute;
+        //     inset: 0 -90px;
+        //     @include border-radius(20px);
+            
+        //     z-index: -1;
+        //     @media (max-width: 1400px) {                
+        //         inset: 0 clamp(-90px, -2.5vw, -20px);
+        //     }
+        //     @media (max-width: 1024px) {
+        //         inset: 0 -10px;
+        //         @include border-radius(15px);
+        //     }
+        // }
         .section-title {
             @include flexbox;
             @include justify-content(space-between);
@@ -353,6 +364,9 @@
             }
             .right-block {
                 max-width: 625px;
+                @media (max-width: 1280px) and (min-width: 767px) {
+                    max-width: 50%;
+                }
             }
             .title {
                 color: var(--white);

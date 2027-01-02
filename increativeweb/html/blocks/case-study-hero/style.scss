@@ -27,21 +27,21 @@
             z-index: 0;
             opacity: 0.5;
         }
-        &::after {
-            content: '';
-            position: absolute;
-            inset: 0 -90px;
-            @include border-radius(20px);
-            background: var(--darkblue) linear-gradient(275.69deg, var(--bg-1) -0.37%, var(--bg-2) 73.54%);
-            z-index: -1;
-            @media (max-width: 1400px) {                
-                inset: 0 clamp(-90px, -2.5vw, -20px);
-            }
-            @media (max-width: 1024px) {
-                inset: 0 -10px;
-                @include border-radius(15px);
-            }
-        }
+        // &::after {
+        //     content: '';
+        //     position: absolute;
+        //     inset: 0 -90px;
+        //     @include border-radius(20px);
+        //     background: var(--darkblue) linear-gradient(275.69deg, var(--bg-1) -0.37%, var(--bg-2) 73.54%);
+        //     z-index: -1;
+        //     @media (max-width: 1400px) {                
+        //         inset: 0 clamp(-90px, -2.5vw, -20px);
+        //     }
+        //     @media (max-width: 1024px) {
+        //         inset: 0 -10px;
+        //         @include border-radius(15px);
+        //     }
+        // }
         & > .row {
             z-index: 2;
             position: relative;

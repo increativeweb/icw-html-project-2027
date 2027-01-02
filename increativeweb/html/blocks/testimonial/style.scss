@@ -56,6 +56,20 @@
             @media (max-width: 767px) {
                 padding-top: 10px;
             }
+            .splide__slide {
+                &.is-active {
+                    .testimonial-card {
+                        .user-name {
+                            animation: ContentFade 0.8s both;
+                            animation-delay: 0.15s;
+                        }
+                        .project-name {
+                            animation: ContentFade 0.8s both;
+                            animation-delay: 0.35s;
+                        }
+                    }
+                }
+            }
         }
     }
     .testimonial-card {
@@ -78,6 +92,7 @@
                 text-transform: capitalize;
                 color: var(--darkblue);
                 margin-bottom: 5px;
+                opacity: 0;
                 @media (max-width: 767px) {
                     font-size: 16px;
                 }
@@ -85,6 +100,7 @@
             .project-name {
                 font-size: 15px;
                 text-transform: capitalize;
+                opacity: 0;
                 @media (max-width: 767px) {
                     font-size: 14px;
                 }
@@ -131,6 +147,7 @@
             }
             &:hover, &:focus {
                 z-index: 8;
+                border-color: var(--primary);
             }
             &.is-active {
                 transform: scale(1.15);
@@ -138,5 +155,15 @@
                 border-color: var(--primary);
             }
         }
+    }
+}
+@keyframes ContentFade {
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
     }
 }

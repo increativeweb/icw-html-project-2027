@@ -53,7 +53,67 @@ const io = new IntersectionObserver((entries, observer) => {
 document.querySelectorAll('section').forEach(section => { io.observe(section); });
 // document.querySelectorAll('footer').forEach(section => { io.observe(section); });
 
+// Header Bg-Animation
+$(window).on('load', function () {
+    const pageHeader = document.querySelector('.page-header');
+    if (!pageHeader) return;
 
+    const headerContent = pageHeader.querySelector('.header-content-block');
+    const container = headerContent?.querySelector('.container');
+
+    if (!headerContent || !container) return;
+
+    let ticking = false;
+    let startWidth = 0;
+    let maxWidth = 0;
+
+    const scrollDistance = 500;
+    function setDimensions() {
+        startWidth = Math.min(
+            container.offsetWidth + 180,
+            pageHeader.clientWidth
+        );
+
+        maxWidth = pageHeader.clientWidth;
+
+        // Set initial width on page load
+        headerContent.style.width = startWidth + 'px';
+
+        updateHeaderWidth();
+    }
+
+    function updateHeaderWidth() {
+        const scrollY = window.scrollY;
+
+        const scrollProgress = Math.min(
+            Math.max(scrollY / scrollDistance, 0),
+            1
+        );
+
+        const currentWidth =
+            startWidth + (maxWidth - startWidth) * scrollProgress;
+
+        headerContent.style.width = currentWidth + 'px';
+    }
+
+    function onScroll() {
+        if (ticking) return;
+
+        ticking = true;
+
+        requestAnimationFrame(function () {
+            updateHeaderWidth();
+            ticking = false;
+        });
+    }
+
+    setDimensions();
+
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', setDimensions);
+});
+
+// Footer Bg-Animation
 $(window).on('load', function () {
     const footer = document.querySelector('.main-footer');
     if (!footer) return;
