@@ -109,10 +109,16 @@
             border: 1px solid #E2DFD5;
             @include border-radius(10px);
             gap: 20px;
+            @media (max-width: 767px) {
+                padding: 20px;
+            }
             .card-title-info {
                 @include flexbox;
                 @include align-items(flex-start);
                 gap: 15px;
+                @media (max-width: 575px) {
+                    @include flex-direction(column);
+                }
                 .card-icon {
                     width: 40px;
                     height: 40px;
@@ -168,6 +174,9 @@
             background: rgba(84, 70, 255, 0.03);
             border: 2px solid var(--primary);
             border-radius: 10px;
+            @media (max-width: 767px) {
+                padding: 20px;
+            }
             .card-info {
                 .tagline {
                     font-family: var(--font-geist-mono);
@@ -219,6 +228,9 @@
             background-size: cover;
             padding: 30px;
             margin-top: 32px;
+            @media (max-width: 767px) {
+                padding: 20px;
+            }
             .title {
                 color: var(--white);
                 font-size: clamp(18px, 1.5vw, 24px);

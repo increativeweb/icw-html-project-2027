@@ -5,7 +5,11 @@
         padding: 20px 0 40px;
     }
     .header-content-block {
-        background: transparent;        
+        background: transparent;
+        padding: 0; 
+        @media (max-width: 1024px) {
+            margin: 0 -10px;   
+        }    
         .section-title {
             display: block;
             .title {

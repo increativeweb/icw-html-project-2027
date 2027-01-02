@@ -18,19 +18,30 @@ jQuery(document).ready(function ($) {
         });
         const $headerNote = $('.main-header .header-note');
         if ($headerNote.length) {
+            const HIDE_AT = 70;
+            const SHOW_AT = 5;
             let isHidden = false;
-            function headerNoteScroll() {
-                const shouldHide = $(window).scrollTop() > 10;
-                if (shouldHide === isHidden) return;
+            let ticking = false;
+            function applyState(shouldHide, immediate = false) {
+                if (shouldHide === isHidden && !immediate) return;
                 isHidden = shouldHide;
-                if (shouldHide) {
-                    $headerNote.stop(true, true).slideUp(300);                
-                } else {
-                    $headerNote.stop(true, true).slideDown(300);
-                }
+                $headerNote.stop(true, false);
+                if (immediate) { shouldHide ? $headerNote.hide() : $headerNote.show(); return;}
+                shouldHide ? $headerNote.slideUp(250) : $headerNote.slideDown(250);
             }
-            $(window).on('scroll', headerNoteScroll);
-            headerNoteScroll();
+            function updateOnScroll() {
+                const y = $(window).scrollTop();
+                if (!isHidden && y > HIDE_AT) {applyState(true);} 
+                else if (isHidden && y < SHOW_AT) {applyState(false);}
+                ticking = false;
+            }
+            $(window).on('scroll', function () {
+                if (!ticking) {
+                    window.requestAnimationFrame(updateOnScroll);
+                    ticking = true;
+                }
+            });
+            applyState($(window).scrollTop() > HIDE_AT, true);
         }
     }
 });
@@ -57,58 +68,34 @@ document.querySelectorAll('section').forEach(section => { io.observe(section); }
 $(window).on('load', function () {
     const pageHeader = document.querySelector('.page-header');
     if (!pageHeader) return;
-
     const headerContent = pageHeader.querySelector('.header-content-block');
     const container = headerContent?.querySelector('.container');
-
     if (!headerContent || !container) return;
-
     let ticking = false;
     let startWidth = 0;
     let maxWidth = 0;
-
     const scrollDistance = 500;
     function setDimensions() {
-        startWidth = Math.min(
-            container.offsetWidth + 180,
-            pageHeader.clientWidth
-        );
-
+        startWidth = Math.min(container.offsetWidth + 180, pageHeader.clientWidth);
         maxWidth = pageHeader.clientWidth;
-
-        // Set initial width on page load
         headerContent.style.width = startWidth + 'px';
-
         updateHeaderWidth();
     }
-
     function updateHeaderWidth() {
         const scrollY = window.scrollY;
-
-        const scrollProgress = Math.min(
-            Math.max(scrollY / scrollDistance, 0),
-            1
-        );
-
-        const currentWidth =
-            startWidth + (maxWidth - startWidth) * scrollProgress;
-
+        const scrollProgress = Math.min(Math.max(scrollY / scrollDistance, 0), 1);
+        const currentWidth = startWidth + (maxWidth - startWidth) * scrollProgress;
         headerContent.style.width = currentWidth + 'px';
     }
-
     function onScroll() {
         if (ticking) return;
-
         ticking = true;
-
         requestAnimationFrame(function () {
             updateHeaderWidth();
             ticking = false;
         });
     }
-
     setDimensions();
-
     window.addEventListener('scroll', onScroll, { passive: true });
     window.addEventListener('resize', setDimensions);
 });
